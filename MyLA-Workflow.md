@@ -11,6 +11,7 @@ The current project board is https://github.com/tl-its-umich-edu/my-learning-ana
 * Issues should have be put into a current project board
 
 # QA Workflow
-* Look at the current project board.
+* Look at the current project board. 
+  * Some issues need a developer to verify (or provide more information). Please use the label "dev review" to get developer attention
   * Move the card to the *Done* if it's verified
   * Move the card to the *In Progress* if it needs more work and this will re-open the issue.
