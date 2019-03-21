@@ -1,6 +1,12 @@
-The "Review/QA" lane should have the automation of "Done". The Done lane should not have any automation.
+For "Projects" in this Repository we currently have 4 swimlanes. These are subject to change.
 
-Issues closed will be moved into this column for Review/QA lane.
+Pull requests are not reflected in any swimlanes only issues. Pull requests if not related to any issue can be put in a lane.
+
+* To Do: When issues are manually added to the project board or reopened they are automatically placed here
+* Review/QA: When an issue is closed it will be automated as done and be moved here to be QA'd
+* Done: Issues will be manually moved into this swimlane by QA or reopened which will move them back to "To Do" (Currently no automation for this column)
+
+**Note:** When creating a Project board for a new release, copy an existing one to maintain the layout/automation (Menu->(...)->Copy on existing Project)
 
 The current project board is https://github.com/tl-its-umich-edu/my-learning-analytics/projects/3
 
