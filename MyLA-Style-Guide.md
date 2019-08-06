@@ -84,5 +84,5 @@
 * 320 px	
 * * Hide all items indicated in 580 px view
 * * Hide Progress toward Final Grade on Assignment Planning tool
-* * Hide timeline and grade filtering from Resources Accessd tool
+* * Hide timeline and grade filtering from Resources Accessed tool
 * * Hide graph from Grade Distribution tool
