@@ -15,11 +15,11 @@
 * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif
 * Default font-weight: 100
 * Header title (e.g. My Learning Analytics) 
-* * use <H1> 
+* * use \<H1\> 
 * * font-size: 1.25rem
 * * font-weight: 500
 * Tool title (e.g. Files Viewed) 
-* * use <H2> 
+* * use \<H2\> 
 * * font-size: 1.25rem
 * * font-weight: 200
 * Table headings
