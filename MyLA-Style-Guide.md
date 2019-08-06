@@ -12,7 +12,7 @@
 * Length of histogram bar is proportionate to score/points received (relative length is easier for users to estimate than area)
 
 ## Typography
-* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif
 * Default font-weight: 100
 * Header title (e.g. My Learning Analytics) 
 * * use <H1> 
