@@ -1,1 +1,0 @@
-[Architecture Diagram](https://drive.google.com/open?id=1Ssxz62azsasdyzUEtzZIVqu9VCAN-Cip)
