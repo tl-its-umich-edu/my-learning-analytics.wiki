@@ -23,5 +23,3 @@
 # Online references
 * [Little book of python anti-patterns](https://docs.quantifiedcode.com/python-anti-patterns/)
   * Read through these to make sure you're not using any of them. Use after the Pycon 2013 video.
-* [Oh shit, Git!](https://ohshitgit.com/)
-  * What to look at when something messes up in git ;) 
