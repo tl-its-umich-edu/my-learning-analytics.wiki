@@ -44,7 +44,7 @@
 
 ## Color
 * Header
-* * background-color: #3f51b5
+* * background-color: #40658F
 * * box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
 * * text color: #FFF
 * Course Card
@@ -54,7 +54,7 @@
 * * background-color: #FFF
 
 ## Alerts and Tooltips
-* Selected checkbox background-color: #3f51b5
+* Selected checkbox background-color: #40658F
 * Alerts (e.g. “Please select a resource type to display data”)
 * * opacity: 90;
 * * color: #004085;
