@@ -12,6 +12,7 @@
   * Another great talk from Raymond about approaching software problems
 * All Day Dev Ops 2018 - [How not to Review a Pull Request](https://www.youtube.com/watch?v=2SZwgcLbVa8&feature=youtu.be&t=1810)
   * This one is non-technical but is just a good video just for interacting with others on Github
+
 # Online Courses
 * [Python for Everybody](https://www.coursera.org/specializations/python) - Coursera - University of Michigan
   * Great into to Python for those who haven't used it much
@@ -19,6 +20,10 @@
   * The next level of python with courses specific to visualization, machine learning and more
 * [Learning React.js](https://www.linkedin.com/learning/learning-react-js-4/learn-the-foundations-of-react-development) - Linkedin Learning
   * This uses React, so probably worth knowing a little about React!
+
+# Problems and practice
+* [HackerRank Python Domain](https://www.hackerrank.com/domains/python)
+  * Lots of great problems to solve from beginner to expert. Some things we could talk about.
 
 # Online references
 * [Little book of python anti-patterns](https://docs.quantifiedcode.com/python-anti-patterns/)
