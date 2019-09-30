@@ -35,4 +35,8 @@ Now try to test it!
 * Launch Privacy needs to be Public
 * Then extensions should probably be Course navigation, leaving the rest as is
 
-Generate the XML, copy and paste the output (Firefox might have a issue copying) and use that to add a new LTI tool to a course or globally. 
+Generate the XML, copy and paste the output (Firefox might have an issue copying) and use that to add a new LTI tool to a course or globally. 
+
+Now to get MyLA to work though this launch you'll have to add it to a course that exists in the local database otherwise you'll get a **"Something went wrong"** error. The instructions for this are on the main README, but basically you have to login as an admin and add the course (or use the command line manage.py commands). 
+
+After the course is added added you'll also need to run the cron so it pulls in the users for that course. (Also in the main README) Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
