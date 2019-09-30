@@ -1,10 +1,38 @@
 * TODO add more details
 
-* Install NGrok
-  * On OSX you can install with homebrew `brew cask install ngrok` or with their package
-  * It looks like `npm install -g ngrok` also works
+# Install NGrok. This is needed so Canvas can get an https to your localhost
+  * On OSX you can install with homebrew `brew cask install ngrok` or with their package.
+  * It looks like `npm install -g ngrok` might also work
 * Start ngrok with `ngrok http 5001`
-* Configure ALLOWED_HOSTS to add .ngrok.io
-* Configure additional security env settings
+  * This forwards http to 5001, it will have a bunch of logging information.
+  * It also opens a neat request inspection interface to aid with debugging at http://localhost:4040
 
-*
+# Configure the required MyLA settings
+  * This assumes you've setup MyLA according to the README first
+  * Configure ALLOWED_HOSTS to add ".ngrok.io" to the array like
+
+`    "ALLOWED_HOSTS": [`
+        `"127.0.0.1",`
+        `"localhost",`
+        `".ngrok.io"`
+    `],`
+
+# Configure additional security env settings
+  * The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
+  * Change "REPORT_ONLY" to false if there are no console errors in your browser when testing
+  * You'll also need "CSRF_COOKIE_SECURE": true when running on HTTPS.
+
+# Configure LTI settings
+  * There are a number of LTI settings including 
+    * "STUDENT_DASHBOARD_LTI" : true 
+    * This setting actually turns it on
+    * The other LTI settings aren't required to be changed for Canvas
+
+Now try to test it! 
+* Go to the [XML Config Builder](https://www.edu-apps.org/build_xml.html). 
+* Fill in the name, id, description to whatever you want. 
+* The launch URL would look like https://8j94a1326.ngrok.io/lti/auth/
+* Launch Privacy needs to be Public
+* Then extensions should probably be Course navigation, leaving the rest as is
+
+Generate the XML, copy and paste the output (Firefox might have a issue copying) and use that to add a new LTI tool to a course or globally. 
