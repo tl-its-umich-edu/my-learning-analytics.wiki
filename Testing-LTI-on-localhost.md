@@ -11,21 +11,25 @@
   * This assumes you've setup MyLA according to the README first
   * Configure ALLOWED_HOSTS to add ".ngrok.io" to the array like
 
-`    "ALLOWED_HOSTS": [`
-        `"127.0.0.1",`
-        `"localhost",`
-        `".ngrok.io"`
-    `],`
+```    
+"ALLOWED_HOSTS": [
+        "127.0.0.1",
+        "localhost",
+        ".ngrok.io"
+    ],
+```
 
 # Configure additional security env settings
   * The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
-  * Change "REPORT_ONLY" to false if there are no console errors in your browser when testing
-  * You'll also need "CSRF_COOKIE_SECURE": true when running on HTTPS.
+  * Change `"REPORT_ONLY"` to false if there are no console errors in your browser when testing
+  * You'll also need `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
 
 # Configure LTI settings
   * There are a number of LTI settings including 
-    * "STUDENT_DASHBOARD_LTI" : true 
-    * This setting actually turns it on
+    * `"STUDENT_DASHBOARD_LTI" : true `
+      * This setting actually turns it on
+    * `"PYLTI_CONFIG_CONSUMERS": {"test_key": {"secret": "test_secret"}},`
+      * These values of test_key is the actual key you'll put into Canvas and test_secret is the secret. You should change these.
     * The other LTI settings aren't required to be changed for Canvas
 
 Now try to test it! 
