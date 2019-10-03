@@ -1,5 +1,3 @@
-* TODO add more details
-
 # Install NGrok. This is needed so Canvas can get an https to your localhost
   * On OSX you can install with homebrew `brew cask install ngrok` or with their package.
   * It looks like `npm install -g ngrok` might also work
