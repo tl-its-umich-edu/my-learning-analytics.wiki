@@ -1,1 +1,3 @@
-Welcome to the student-dashboard-django wiki!
+Welcome to the My Learning Analytics wiki!
+
+See the links to the right for additional pages!
