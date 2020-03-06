@@ -14,4 +14,4 @@ Follow these steps to enable support for keyboard navigation on Safari or Firefo
 3. In the navigation bar click on the **'Advanced'** tab.
 4. Check the **'Press Tab to highlight each item on a webpage'** checkbox.
 
-Users should have the ability to navigate MyLA pages with their keyboard after following these steps.
+Users should have the ability to navigate MyLA pages with their keyboards after following these steps.
