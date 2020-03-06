@@ -6,7 +6,9 @@ Follow these steps to enable support for keyboard navigation on Safari or Firefo
 2. Click on **'System Preferences...'**.
 3. Click on **'Keyboard'**.
 4. In the navigation bar click on the **'Shortcuts'** tab.
-5. Check the **'Use keyboard navigation to move focus between controls'** checkbox.
+* **macOS Catalina Users:** Check the **'Use keyboard navigation to move focus between controls'** checkbox.
+* **Pre macOS Catalina Users:** Press the **'All controls'** radio button.
+
 
 **NOTE:** Safari users will have to follow the steps below to fully enable keyboard navigation in MyLA (**SAFARI USERS ONLY**).
 1. Click on **'Safari'** in the macOS menubar.
