@@ -1,5 +1,5 @@
 ## Keyboard Navigation
-MyLA supports keyboard navigation on all of its pages; however keyboard navigation is not supported by default in macOS on web browsers that aren't based on chromium (Safari and Firefox). 
+MyLA supports keyboard navigation on all of its pages; however keyboard navigation is not supported by default in macOS on web browsers that aren't based on chromium (Safari and Firefox). Users of Chrome or other chromium based browsers (Edge, Opera, etc.) do not have to follow these steps as they support keyboard navigation natively.
 
 Follow these steps to enable support for keyboard navigation on Safari or Firefox in macOS:
 1. Press the  button in the top left corner of the screen.
