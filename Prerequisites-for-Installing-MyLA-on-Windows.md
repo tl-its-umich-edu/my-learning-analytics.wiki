@@ -2,9 +2,10 @@
 ## Windows Subsystem for Linux 2 (WSL 2 - Hyper V)
 Requirements: Windows 10 after May 2020 update, any version **other** than Windows 10 Home
 
-1. [Follow these instructions] (https://code.visualstudio.com/blogs/2020/03/02/docker-in-wsl2) to setup WSL2, VSCode, Ubuntu and Docker. 
+1. [Follow these instructions](https://code.visualstudio.com/blogs/2020/03/02/docker-in-wsl2) to setup WSL2, VSCode, Ubuntu and Docker. 
 2. [Follow these tips for best practice](https://www.docker.com/blog/docker-desktop-wsl-2-best-practices/). These include, placing the files within WSL2 (rather than on a local drive), using VSCode WSL extension.
-3. Follow the rest of the stems in the README for installation
+3. Watch this video here for creating a [Linux Dev environment on Windows](https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more). This video basically goes over steps 1 and 2 in the first 10 minutes. The rest is just useful tools. Especially the tips on Ditto (14:24) and .wslconfig (25:14) 
+4. Follow the rest of the stems in the README for installation
 
 ## VirtualBox without Hyper-V (For Windows 10 Home or older versions of Windows) 
 
