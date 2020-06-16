@@ -1,5 +1,5 @@
 # Prerequisites for Installing MyLA on Windows
-## Windows Subsystem for Linux 2 (WSL 2 - Hyper V)
+## Windows Subsystem for Linux 2 (WSL 2 + Hyper-V)
 Requirements: Windows 10 after May 2020 update, any version **other** than Windows 10 Home
 
 1. [Follow these instructions](https://code.visualstudio.com/blogs/2020/03/02/docker-in-wsl2) to setup WSL2, VSCode, Ubuntu and Docker. 
