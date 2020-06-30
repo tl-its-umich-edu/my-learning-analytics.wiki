@@ -7,6 +7,8 @@ Requirements: Windows 10 after May 2020 update, any version **other** than Windo
 1. [This also was a good reference](https://blog.nillsf.com/index.php/2020/02/17/setting-up-wsl2-windows-terminal-and-oh-my-zsh/) to adding in a nice terminal and ZSH. 
 1. Watch this video here for creating a [Linux Dev environment on Windows](https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more). This video basically goes over steps 1 and 2 in the first 10 minutes. The rest is just useful tools. Especially the tips on Ditto (14:24) and .wslconfig (25:14) 
 1. [This page from Microsoft](https://docs.microsoft.com/en-us/windows/wsl/wsl-config) talks about managing configurations and .wslconfig which is useful if you don't want to look at the above video.
+1. [This is also a good reference for building a python environment](https://pbpython.com/wsl-python.html) (Though you've probably already got this by now)
+1. TODO: Clean up these steps and remove outdated guides ;)  
 1. Follow the rest of the steps in the README for installation and setup instructions.
 
 ## VirtualBox without Hyper-V (For Windows 10 Home or older versions of Windows) 
