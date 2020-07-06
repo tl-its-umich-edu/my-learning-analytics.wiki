@@ -1,11 +1,17 @@
-# Install NGrok. This is needed so Canvas can get an https to your localhost
+# Install ngrok
+
+This is needed so Canvas can get an https to your localhost.
+
   * On macOS you can install with homebrew `brew cask install ngrok` or with their package.
   * It looks like `npm install -g ngrok` might also work
 * Start ngrok with `ngrok http 5001`
   * This forwards http to 5001, it will have a bunch of logging information.
   * It also opens a neat request inspection interface to aid with debugging at http://localhost:4040
 
-# Configure the required MyLA settings
+# Configure MyLA
+
+Define or update the MyLA settings required for LTI support.
+
   * This assumes you've setup MyLA according to the README first
   * Configure ALLOWED_HOSTS to add ".ngrok.io" to the array like
 
@@ -17,14 +23,14 @@
     ],
 ```
 
-# Configure additional security env settings
+# Configure security settings
   * The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
   * Change `"REPORT_ONLY"` to false if there are no console errors in your browser when testing
   * You'll also need `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
 
 # Configure LTI settings
   * There are a number of LTI settings including 
-    * `"STUDENT_DASHBOARD_LTI" : true `
+    * `"STUDENT_DASHBOARD_LTI" : true`
       * This setting actually turns it on
     * `"PYLTI_CONFIG_CONSUMERS": {"test_key": {"secret": "test_secret"}},`
       * These values of test_key is the actual key you'll put into Canvas and test_secret is the secret. You should change these.
