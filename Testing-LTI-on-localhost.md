@@ -1,12 +1,12 @@
 # Install ngrok
 
-This is needed so Canvas can get an https to your localhost.
+ngrok is a utility to direct Internet queries to a dynamic address to be redirected to a specified port number on your computer.  This is required so Canvas can refer to your localhost with an HTTP link.
 
   * On macOS you can install with homebrew `brew cask install ngrok` or with their package.
   * It looks like `npm install -g ngrok` might also work
 * Start ngrok with `ngrok http 5001`
-  * This forwards http to 5001, it will have a bunch of logging information.
-  * It also opens a neat request inspection interface to aid with debugging at http://localhost:4040
+  * This forwards HTTP requests to 5001, it will have a bunch of logging information.
+  * It also opens a helpful request inspection interface to aid with debugging at http://localhost:4040
 
 # Configure MyLA
 
@@ -35,6 +35,8 @@ Define or update the MyLA settings required for LTI support.
     * `"PYLTI_CONFIG_CONSUMERS": {"test_key": {"secret": "test_secret"}},`
       * These values of test_key is the actual key you'll put into Canvas and test_secret is the secret. You should change these.
     * The other LTI settings aren't required to be changed for Canvas
+
+After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect.
 
 Now try to test it! 
 * Go to the [XML Config Builder](https://www.edu-apps.org/build_xml.html). 
