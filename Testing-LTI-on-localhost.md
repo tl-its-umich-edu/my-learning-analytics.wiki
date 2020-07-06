@@ -41,7 +41,7 @@ After the configuration changes are complete, the MyLA Docker pods will probably
 Now try to test it! 
 * Go to the [XML Config Builder](https://www.edu-apps.org/build_xml.html). 
 * Fill in the name, id, description to whatever you want. 
-* The launch URL would look like: [`https://8j94a1326.ngrok.io/lti/auth/`](https://8j94a1326.ngrok.io/lti/auth/)  
+* The launch URL would look like: `https://8j94a1326.ngrok.io/lti/auth/`  
   Where "`8j94a1326`" should be replaced with the ngrok ID assigned to your computer.
 * Launch Privacy needs to be Public
 * Then extensions should probably be Course navigation, leaving the rest as is
