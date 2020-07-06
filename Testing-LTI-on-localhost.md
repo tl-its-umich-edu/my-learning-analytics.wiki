@@ -1,5 +1,5 @@
 # Install NGrok. This is needed so Canvas can get an https to your localhost
-  * On OSX you can install with homebrew `brew cask install ngrok` or with their package.
+  * On macOS you can install with homebrew `brew cask install ngrok` or with their package.
   * It looks like `npm install -g ngrok` might also work
 * Start ngrok with `ngrok http 5001`
   * This forwards http to 5001, it will have a bunch of logging information.
