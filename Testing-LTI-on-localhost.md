@@ -38,15 +38,21 @@ Define or update the MyLA settings required for LTI support.
 
 After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect.
 
-Now try to test it! 
-* Go to the [XML Config Builder](https://www.edu-apps.org/build_xml.html). 
-* Fill in the name, id, description to whatever you want. 
+# Make LTI Config XML
+
+* Go to [XML Config Builder](https://www.edu-apps.org/build_xml.html). 
+* Fill in the name, id, and description to be whatever you want. 
 * The launch URL would look like: `https://8j94a1326.ngrok.io/lti/auth/`  
   Where "`8j94a1326`" should be replaced with the ngrok ID assigned to your computer.
-* Launch Privacy needs to be Public
-* Then extensions should probably be Course navigation, leaving the rest as is
+* Recommended custom fields:
+  * Key name `custom_canvas_term_name`; value `$Canvas.term.name`
+  * Key name `custom_canvas_term_startedAt`; value `$Canvas.term.startAt`
+* Launch Privacy needs to be "Public".
+* Then extensions should probably be at least "Course Navigation", using the default values under "Course Navigation Settings".
 
-Generate the XML, copy and paste the output (Firefox might have an issue copying) and use that to add a new LTI tool to a course or globally. 
+Generate the XML, copy the output (Firefox might have trouble copying), and paste it into the LTI configuration form when adding a new tool to a course or account.
+
+# Testing
 
 Now to get MyLA to work though this launch you'll have to add it to a course that exists in the local database otherwise you'll get a **"Something went wrong"** error. The instructions for this are on the main README, but basically you have to login as an admin and add the course (or use the command line manage.py commands). 
 
