@@ -131,14 +131,16 @@ Define or update the MyLA settings required for LTI support.
   * Setting -> Navigation
   * Enabled the MYLA tool and save
   * course will appear in Left navigation    
+
 * generating public and private JWT RS256 key or use once provided in Myla config sections for local development
-  ```
-   ssh-keygen -t rsa -b 4096 -m PEM -f jwtRS256.key`
-   #Don't add passphrase
-   openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
-   cat jwtRS256.key
-   cat jwtRS256.key.pub
-  ```
+     ```
+      ssh-keygen -t rsa -b 4096 -m PEM -f jwtRS256.key
+      #Don't add passphrase
+      openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
+      cat jwtRS256.key
+      cat jwtRS256.key.pub
+     ```
+
 
 After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect.
 
