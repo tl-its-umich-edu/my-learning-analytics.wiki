@@ -139,3 +139,8 @@ Define or update the MyLA settings required for LTI support.
   `cat jwtRS256.key.pub  ` 
 
 After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect.
+
+# Testing
+
+After launch the tool from course navigation if the course doesn't exits in Myla DB it will be created only by instructor and Myla Django admin's only and UI may display message somthing like "Course data is not pulled in yet" Make yourself as admin locally by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched you should get see courses view page
+Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
