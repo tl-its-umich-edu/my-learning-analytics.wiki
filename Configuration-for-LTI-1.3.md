@@ -148,3 +148,5 @@ After the configuration changes are complete, the MyLA Docker pods will probably
 
 After launch the tool from course navigation if the course doesn't exits in Myla DB it will be created only by instructor and Myla Django admin's only and UI may display message somthing like "Course data is not pulled in yet" Make yourself as admin locally by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched you should get see courses view page
 Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
+
+When developing locally with ngrok and webpack watch mode the initial launch takes time since the `main-*.js` is not compressed in watch mode. This shouldn't be an issue when running in prod mode 
