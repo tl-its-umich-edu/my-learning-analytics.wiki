@@ -124,7 +124,7 @@ Define or update the MyLA settings required for LTI support.
 
     // copy deployment ID. Go To Canvas external App where installed, Right click on the setting icon and click "Deployment ID"
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
-}]
+     }]
 ```
 * Enable the LTI from the Course navigation, Depending on where you have installed the LTI tool ( course/ root account/ subaccount) 
   * go to course of your choice     
