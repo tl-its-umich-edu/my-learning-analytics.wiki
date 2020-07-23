@@ -31,8 +31,112 @@ Define or update the MyLA settings required for LTI support.
   * There are a number of LTI settings including 
     * `"STUDENT_DASHBOARD_LTI" : true`
       * This setting actually turns it on
-    * Creating Developer keys go to Canvas 
+    * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/docs/DOC-16794-canvas-release-lti-13-and-lti-advantage-2019-06-22) 
+      * `Redirect URIs: https://dda4c7f9ba7f.ngrok.io/launch/`
+      * `Target Link URI: https://dda4c7f9ba7f.ngrok.io/launch`
+      * `OpenID Connect Initiation Url: https://dda4c7f9ba7f.ngrok.io/login/`
+      * `JWK Method: Public JWK URL: https://dda4c7f9ba7f.ngrok.io/jwks/`
+      * `LTI Advantage Services: Enable all toggles`
+      * `Additional Settings: Domain: dda4c7f9ba7f.ngrok.io`
+      * `Placements: Choose "Course Navigation"`
+      * `Course Navigation Selection / Target Link URI: https://dda4c7f9ba7f.ngrok.io/launch/`
+     
+  Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default
+  or simply copy & paste this JSON by selecting that option
+  ```
+{
+    "title": "TestLTI3",
+    "scopes": [
+        "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem",
+        "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem.readonly",
+        "https://purl.imsglobal.org/spec/lti-ags/scope/result.readonly",
+        "https://purl.imsglobal.org/spec/lti-ags/scope/score",
+        "https://purl.imsglobal.org/spec/lti-nrps/scope/contextmembership.readonly",
+        "https://canvas.instructure.com/lti/public_jwk/scope/update",
+        "https://canvas.instructure.com/lti/account_lookup/scope/show",
+        "https://canvas.instructure.com/lti/data_services/scope/create",
+        "https://canvas.instructure.com/lti/data_services/scope/show",
+        "https://canvas.instructure.com/lti/data_services/scope/update",
+        "https://canvas.instructure.com/lti/data_services/scope/list",
+        "https://canvas.instructure.com/lti/data_services/scope/destroy",
+        "https://canvas.instructure.com/lti/data_services/scope/list_event_types",
+        "https://canvas.instructure.com/lti/feature_flags/scope/show"
+    ],
+    "extensions": [
+        {
+            "domain": "dda4c7f9ba7f.ngrok.io",
+            "platform": "canvas.instructure.com",
+            "settings": {
+                "platform": "canvas.instructure.com",
+                "placements": [
+                    {
+                        "default": "disabled",
+                        "placement": "course_navigation",
+                        "message_type": "LtiResourceLinkRequest",
+                        "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/launch/"
+                    }
+                ]
+            },
+            "privacy_level": "public"
+        }
+    ],
+    "public_jwk": {},
+    "description": "This is LTI key for LTI1.3",
+    "custom_fields": {
+        "user_username": "$User.username",
+        "canvas_course_id": "$Canvas.course.id"
+    },
+    "public_jwk_url": "https://dda4c7f9ba7f.ngrok.io/jwks/",
+    "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/launch/",
+    "oidc_initiation_url": "https://dda4c7f9ba7f.ngrok.io/login/"
+}
+```
+  * Change "State" from OFF to ON for the new created key
+  * Install the LTI APP to your course/subaccount/root account as you like, since with the default: diabled option the tool won't enabled in course navigation
+  * Create new External App: "Settings -> Apps -> +App"
+  * Choose "Configuration Type: by ClientID"
+  * Insert "ClientID" from the created Key (value from Details column)
+  * Update settings in Myla `env.json`
+     ```
+     "https://canvas.instructure.com": [{
+    "default": true,
+
+    // from Canvas: Developer Keys -> value from Details column
+    "client_id": "10000000000004",
+
+    // static URL
+    "auth_login_url": "http://canvas.docker/api/lti/authorize_redirect",
+
+    // static URL
+    "auth_token_url": "http://canvas.docker/login/oauth2/token",  
+
+    // static URL to get Platform's public key
+    "key_set_url": "http://canvas.docker/api/lti/security/jwks",
+
+    // instead of fetch key_set_url every launch we may just insert static JWKS here
+    "key_set": null,
+
+    // Tool's private key 
+    "private_key_file": "private.key",
+
+    // Tool's public key 
+    "public_key_file": "public.key",
+
+    // copy deployment ID. Go To Canvas external App where installed, Right click on the setting icon and click "Deployment ID"
+    "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
+}]
+```
+* Enable the LTI from the Course navigation, Depending on where you have installed the LTI tool ( course/ root account/ subaccount) 
+  * go to course of your choice     
+  * Setting -> Navigation
+  * Enabled the MYLA tool and save
+  * course will appear in Left navigation 
+  
+     
+
+
        
+
    
 
 After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect.
