@@ -32,14 +32,14 @@ Define or update the MyLA settings required for LTI support.
     * `"STUDENT_DASHBOARD_LTI" : true`
       * This setting actually turns it on
     * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/docs/DOC-16794-canvas-release-lti-13-and-lti-advantage-2019-06-22) 
-      * `Redirect URIs: https://dda4c7f9ba7f.ngrok.io/launch/`
+      * `Redirect URIs: https://dda4c7f9ba7f.ngrok.io/launch`
       * `Target Link URI: https://dda4c7f9ba7f.ngrok.io/launch`
-      * `OpenID Connect Initiation Url: https://dda4c7f9ba7f.ngrok.io/login/`
-      * `JWK Method: Public JWK URL: https://dda4c7f9ba7f.ngrok.io/jwks/`
+      * `OpenID Connect Initiation Url: https://dda4c7f9ba7f.ngrok.io/login`
+      * `JWK Method: Public JWK URL: https://dda4c7f9ba7f.ngrok.io/jwks`
       * `LTI Advantage Services: Enable all toggles`
       * `Additional Settings: Domain: dda4c7f9ba7f.ngrok.io`
       * `Placements: Choose "Course Navigation"`
-      * `Course Navigation Selection / Target Link URI: https://dda4c7f9ba7f.ngrok.io/launch/`
+      * `Course Navigation Selection / Target Link URI: https://dda4c7f9ba7f.ngrok.io/launch`
      
   Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default
   or simply copy & paste this JSON by selecting that option
