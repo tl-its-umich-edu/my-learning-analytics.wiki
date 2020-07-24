@@ -148,3 +148,6 @@ After launch the tool from course navigation if the course doesn't exits in Myla
 Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
 
 When developing locally with ngrok and webpack watch mode the initial launch takes time since the `main-*.js` is not compressed in watch mode. This shouldn't be an issue when running in prod mode 
+
+## PYTI1.3 library
+Myla use a 3rd party library that implements LTI1.3 flows and validation, so should ever to the package [documentation](https://github.com/dmitry-viskov/pylti1.3)  
