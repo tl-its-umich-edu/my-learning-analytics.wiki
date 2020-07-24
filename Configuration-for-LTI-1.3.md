@@ -1,4 +1,4 @@
-# Install ngrok
+# For local testing install ngrok
 
 ngrok is a utility to direct Internet queries to a dynamic address to be redirected to a specified port number on your computer.  This is required so Canvas can refer to your localhost with an HTTPS link.
 
