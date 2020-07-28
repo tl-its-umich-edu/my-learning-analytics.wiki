@@ -30,6 +30,32 @@ generating public and private JWT RS256 key or use once provided in Myla config 
   cat jwtRS256.key
   cat jwtRS256.key.pub
 ```
+You may do the same using Python and pycryptodome library:
+
+```
+from Crypto.PublicKey import RSA
+
+key = RSA.generate(4096)
+private_key = key.exportKey()
+public_key = key.publickey().exportKey()
+```
+# Generate Public JWKS
+```
+import json
+from jwcrypto.jwk import JWK
+
+f = open("jwtRS256.key.pub", "r")
+public_key = f.read()
+f.close()
+
+jwk_obj = JWK.from_pem(public_key.encode('utf-8'))
+public_jwk = json.loads(jwk_obj.export_public())
+public_jwk['alg'] = 'RS256'
+public_jwk['use'] = 'sig'
+public_jwk_str = json.dumps(public_jwk)
+print(public_jwk_str)
+```
+Save the print output to `public.jwk.json`
 
 # Configure security settings
   * The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
