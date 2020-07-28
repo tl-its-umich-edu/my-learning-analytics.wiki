@@ -1,3 +1,3 @@
-Welcome to the My Learning Analytics wiki!
+# Welcome to the My Learning Analytics Wiki
 
-See the links to the right for additional pages!
+See the links to the right for additional pages.
