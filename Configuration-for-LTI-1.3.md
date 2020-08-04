@@ -41,6 +41,8 @@ public_key = key.publickey().exportKey()
 ```
 # Generate Public JWKS
 ```
+pip install jwcrypto
+
 import json
 from jwcrypto.jwk import JWK
 
