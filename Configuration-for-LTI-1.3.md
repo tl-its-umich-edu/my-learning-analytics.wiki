@@ -78,7 +78,8 @@ Save the print output to `public.jwk.json`
       * Additional Settings Custom Fields
         ```
         user_username=$User.username
-        canvas_course_id=$Canvas.course.id 
+        canvas_user_id=$Canvas.user.id
+        canvas_course_id=$Canvas.course.id
         ```
       * Placements: Choose **"Course Navigation"**
       * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
