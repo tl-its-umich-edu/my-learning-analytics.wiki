@@ -68,7 +68,7 @@ Save the print output to `public.jwk.json`
   * There are a number of LTI settings including 
     * `"STUDENT_DASHBOARD_LTI" : true`
       * This setting actually turns it on
-    * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/docs/DOC-16794-canvas-release-lti-13-and-lti-advantage-2019-06-22) 
+    * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140) 
       * Redirect URIs: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
       * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
       * OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
