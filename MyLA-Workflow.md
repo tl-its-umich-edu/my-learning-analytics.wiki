@@ -21,3 +21,11 @@ The current project board is https://github.com/tl-its-umich-edu/my-learning-ana
   * Some issues need a developer to verify (or provide more information). Please use the label "dev review" to get developer attention
   * Move the card to the *Done* if it's verified
   * Move the card to the *In Progress* if it needs more work and this will re-open the issue.
+
+# Update
+From a Slack conversation with @jennlove-um:
+
+> * the issue stays in progress until it is merged and closed, then it is automatically moved to the Review/QA column
+> * if it's something that requires developer testing, then it needs to be manually moved to the Review/QA - DEV column (that column was added and doesn't have any automation)
+
+This is just a quick edit.  It should be edited and moved to the workflow section(s) above.
