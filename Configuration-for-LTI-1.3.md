@@ -22,31 +22,40 @@ Define or update the MyLA settings required for LTI support.
     ],
 ```
 # Generating your own public and private JWT RS256 key
-generating public and private JWT RS256 key 
+
+Generate a public and private JWT RS256 key pair.
+
+## Using shell utilities
+
 ```
-  ssh-keygen -t rsa -b 4096 -m PEM -f jwtRS256.key
-  #Don't add passphrase
+  # Use "-P" option to create without passphrase
+  ssh-keygen -t rsa -b 4096 -P '' -m PEM -f jwtRS256.key
   openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
   cat jwtRS256.key
   cat jwtRS256.key.pub
 ```
-You may do the same using Python and pycryptodome library:
 
-```
+## Using Python
+
+The key pair generation can be done using Python with the pycryptodome module.
+
+```python
+# Prerequisite: pip install pycryptodome
 from Crypto.PublicKey import RSA
 
 key = RSA.generate(4096)
 private_key = key.exportKey()
 public_key = key.publickey().exportKey()
 ```
-# Generate Public JWKS
-```
-pip install jwcrypto
 
+# Generate Public JWKS
+
+```python
+# Prerequisite: pip install jwcrypto
 import json
 from jwcrypto.jwk import JWK
 
-f = open("jwtRS256.key.pub", "r")
+f = open('jwtRS256.key.pub', 'r')
 public_key = f.read()
 f.close()
 
@@ -57,37 +66,41 @@ public_jwk['use'] = 'sig'
 public_jwk_str = json.dumps(public_jwk)
 print(public_jwk_str)
 ```
+
 Save the print output to `public.jwk.json`
 
 # Configure security settings
-  * The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
-  * Change `"REPORT_ONLY"` to false if there are no console errors in your browser when testing
-  * You'll also need `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
+
+* The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
+* Change `"REPORT_ONLY"` to false if there are no console errors in your browser when testing
+* You'll also need `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
 
 # Configure LTI settings
-  * There are a number of LTI settings including 
-    * `"STUDENT_DASHBOARD_LTI" : true`
-      * This setting actually turns it on
-    * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140) 
-      * Redirect URIs: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
-      * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
-      * OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
-      * JWK Method: Public JWK URL: `https://dda4c7f9ba7f.ngrok.io/lti/jwks/`
-      * LTI Advantage Services: **Enable all toggles**
-      * Additional Settings: Domain: `dda4c7f9ba7f.ngrok.io`
-      * Privacy Level: This needs to be switched to "Public" from the "Private" default.
-      * Additional Settings Custom Fields
-        ```
-        user_username=$User.username
-        canvas_user_id=$Canvas.user.id
-        canvas_course_id=$Canvas.course.id
-        ```
-      * Placements: Choose **"Course Navigation"**
-      * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
-     
+
+* There are a number of LTI settings including 
+  * `"STUDENT_DASHBOARD_LTI" : true`
+    * This setting actually turns it on
+  * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140) 
+    * Redirect URIs: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
+    * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
+    * OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
+    * JWK Method: Public JWK URL: `https://dda4c7f9ba7f.ngrok.io/lti/jwks/`
+    * LTI Advantage Services: **Enable all toggles**
+    * Additional Settings: Domain: `dda4c7f9ba7f.ngrok.io`
+    * Privacy Level: This needs to be switched to "Public" from the "Private" default.
+    * Additional Settings Custom Fields
+      ```
+      user_username=$User.username
+      canvas_user_id=$Canvas.user.id
+      canvas_course_id=$Canvas.course.id
+      ```
+    * Placements: Choose **"Course Navigation"**
+    * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
+   
   Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default
   or simply copy & paste this JSON by selecting that option
-  ```
+
+```json
 {
     "title": "TestLTI3",
     "scopes": [
@@ -135,13 +148,15 @@ Save the print output to `public.jwk.json`
     "oidc_initiation_url": "https://dda4c7f9ba7f.ngrok.io/lti/login/"
 }
 ```
+
   * Change "State" from OFF to ON for the new created key
   * Install the LTI APP to your course/subaccount/root account as you like, since with the default: diabled option the tool won't enabled in course navigation
   * Create new External App: "Settings -> Apps -> +App"
   * Choose "Configuration Type: by ClientID"
   * Insert "ClientID" from the created Key (value from Details column)
-  * Update settings in Myla `env.json`
-     ```
+  * Update settings in MyLA `env.json`
+
+     ```json
      "https://canvas.instructure.com": [{
     "default": true,
 
@@ -169,7 +184,8 @@ Save the print output to `public.jwk.json`
     // copy deployment ID. Go To Canvas external App where installed, Right click on the setting icon and click "Deployment ID"
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
      }]
-```
+     ```
+
 * Enable the LTI from the Course navigation, Depending on where you have installed the LTI tool ( course/ root account/ subaccount) 
   * go to course of your choice     
   * Setting -> Navigation
@@ -180,10 +196,11 @@ After the configuration changes are complete, the MyLA Docker pods will probably
 
 # Testing
 
-After launch the tool from course navigation if the course doesn't exits in Myla DB it will be created only by instructor and Myla Django admin's only and UI may display message somthing like "Course data is not pulled in yet" Make yourself as admin locally by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched you should get see courses view page
+After launch the tool from course navigation if the course doesn't exits in MyLA DB it will be created only by instructor and MyLA Django admin's only and UI may display message something like "Course data is not pulled in yet" Make yourself as admin locally by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched you should get see courses view page
 Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
 
 When developing locally with ngrok and webpack watch mode the initial launch takes time since the `main-*.js` is not compressed in watch mode. This shouldn't be an issue when running in prod mode 
 
 ## PYTI1.3 library
-Myla use a 3rd party library that implements LTI1.3 flows and validation, so should ever to the package [documentation](https://github.com/dmitry-viskov/pylti1.3)  
+MyLA use a 3rd party library that implements LTI1.3 flows and validation, so should ever to the package [documentation](https://github.com/dmitry-viskov/pylti1.3)  
+
