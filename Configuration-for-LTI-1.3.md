@@ -28,11 +28,11 @@ Generate a public and private JWT RS256 key pair.
 ## Using shell utilities
 
 ```
-  # Use "-P" option to create without passphrase
-  ssh-keygen -t rsa -b 4096 -P '' -m PEM -f jwtRS256.key
-  openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
-  cat jwtRS256.key
-  cat jwtRS256.key.pub
+# Use "-P" option to create without passphrase
+ssh-keygen -t rsa -b 4096 -P '' -m PEM -f jwtRS256.key
+openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
+cat jwtRS256.key
+cat jwtRS256.key.pub
 ```
 
 ## Using Python
