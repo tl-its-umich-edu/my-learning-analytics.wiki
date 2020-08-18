@@ -53,21 +53,66 @@ public_key = key.publickey().exportKey()
 ```python
 # Prerequisite: pip install jwcrypto
 import json
-from jwcrypto.jwk import JWK
+from jwcrypto.jwk import jwk
 
-f = open('jwtRS256.key.pub', 'r')
-public_key = f.read()
-f.close()
+jwks_output_filename = 'public.jwk.json'
 
-jwk_obj = JWK.from_pem(public_key.encode('utf-8'))
+with open('jwtRS256.key.pub') as f:
+    public_key = f.read()
+
+jwk_obj = jwk.from_pem(public_key.encode('utf-8'))
 public_jwk = json.loads(jwk_obj.export_public())
 public_jwk['alg'] = 'RS256'
 public_jwk['use'] = 'sig'
-public_jwk_str = json.dumps(public_jwk)
-print(public_jwk_str)
+
+print(f'Writing to file "{jwks_output_filename}"...')
+with open(jwks_output_filename, 'w') as f:
+    f.writelines((json.dumps(public_jwk), '\n'))
 ```
 
 Save the print output to `public.jwk.json`
+
+# NEW - Generate All Keys with Python
+
+This section needs verification.  The following program could probably stand some simplification.  Once verified, this program should be added to the repo as an executable.
+
+```python
+# Prerequisites:
+#   pip install pycryptodome
+#   pip install jwcrypto
+import json
+
+from Crypto.PublicKey import RSA
+from jwcrypto.jwk import jwk
+
+private_key_output_filename = 'jwtRS256.key'
+public_key_output_filename = private_key_output_filename + '.pub'
+jwk_output_filename = 'public.jwk.json'
+
+print('Generating private and public keys...')
+key = RSA.generate(4096)
+
+print('Preparing private and public key strings...')
+private_key = key.exportKey()
+public_key = key.publickey().exportKey()
+
+print(f'Writing private key to file "{private_key_output_filename}"...')
+with open(private_key_output_filename, 'w') as f:
+    f.writelines((private_key.decode('utf-8'), '\n'))
+
+print(f'Writing public key to file "{public_key_output_filename}"...')
+with open(public_key_output_filename, 'w') as f:
+    f.writelines((public_key.decode('utf-8'), '\n'))
+
+jwk_obj = jwk.from_pem(public_key)
+public_jwk = json.loads(jwk_obj.export_public())
+public_jwk['alg'] = 'RS256'
+public_jwk['use'] = 'sig'
+
+print(f'Writing JWK to file "{jwk_output_filename}"...')
+with open(jwk_output_filename, 'w') as f:
+    f.writelines((json.dumps(public_jwk), '\n'))
+```
 
 # Configure security settings
 
