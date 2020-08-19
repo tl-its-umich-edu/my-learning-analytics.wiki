@@ -140,12 +140,13 @@ with open(jwk_output_filename, 'w') as f:
       canvas_course_id=$Canvas.course.id
       ```
     * Placements: Choose **"Course Navigation"**
-    * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
+    * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
    
-  Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default
-  or simply copy & paste this JSON by selecting that option
+      Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default or simply copy and paste the following JSON by selecting that option.
+      
+      **_NOTE_** – The hostname `dda4c7f9ba7f.ngrok.io` appears five times in the following JSON. It must be replaced with the hostname of the computer on which MyLA is being tested.
 
-```json
+      ```json
 {
     "title": "TestLTI3",
     "scopes": [
@@ -192,7 +193,7 @@ with open(jwk_output_filename, 'w') as f:
     "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/",
     "oidc_initiation_url": "https://dda4c7f9ba7f.ngrok.io/lti/login/"
 }
-```
+      ```
 
   * Change "State" from OFF to ON for the new created key
   * Install the LTI APP to your course/subaccount/root account as you like, since with the default: diabled option the tool won't enabled in course navigation
