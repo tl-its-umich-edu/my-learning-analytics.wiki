@@ -147,52 +147,52 @@ with open(jwk_output_filename, 'w') as f:
       **_NOTE_** – The hostname `dda4c7f9ba7f.ngrok.io` appears five times in the following JSON. It must be replaced with the hostname of the computer on which MyLA is being tested.
 
       ```json
-{
-    "title": "TestLTI3",
-    "scopes": [
-        "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem",
-        "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem.readonly",
-        "https://purl.imsglobal.org/spec/lti-ags/scope/result.readonly",
-        "https://purl.imsglobal.org/spec/lti-ags/scope/score",
-        "https://purl.imsglobal.org/spec/lti-nrps/scope/contextmembership.readonly",
-        "https://canvas.instructure.com/lti/public_jwk/scope/update",
-        "https://canvas.instructure.com/lti/account_lookup/scope/show",
-        "https://canvas.instructure.com/lti/data_services/scope/create",
-        "https://canvas.instructure.com/lti/data_services/scope/show",
-        "https://canvas.instructure.com/lti/data_services/scope/update",
-        "https://canvas.instructure.com/lti/data_services/scope/list",
-        "https://canvas.instructure.com/lti/data_services/scope/destroy",
-        "https://canvas.instructure.com/lti/data_services/scope/list_event_types",
-        "https://canvas.instructure.com/lti/feature_flags/scope/show"
-    ],
-    "extensions": [
-        {
-            "domain": "dda4c7f9ba7f.ngrok.io",
-            "platform": "canvas.instructure.com",
-            "settings": {
-                "platform": "canvas.instructure.com",
-                "placements": [
-                    {
-                        "default": "disabled",
-                        "placement": "course_navigation",
-                        "message_type": "LtiResourceLinkRequest",
-                        "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/"
-                    }
-                ]
-            },
-            "privacy_level": "public"
-        }
-    ],
-    "public_jwk": {},
-    "description": "This is LTI key for LTI1.3",
-    "custom_fields": {
-        "user_username": "$User.username",
-        "canvas_course_id": "$Canvas.course.id"
-    },
-    "public_jwk_url": "https://dda4c7f9ba7f.ngrok.io/lti/jwks/",
-    "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/",
-    "oidc_initiation_url": "https://dda4c7f9ba7f.ngrok.io/lti/login/"
-}
+      {
+          "title": "TestLTI3",
+          "scopes": [
+              "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem",
+              "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem.readonly",
+              "https://purl.imsglobal.org/spec/lti-ags/scope/result.readonly",
+              "https://purl.imsglobal.org/spec/lti-ags/scope/score",
+              "https://purl.imsglobal.org/spec/lti-nrps/scope/contextmembership.readonly",
+              "https://canvas.instructure.com/lti/public_jwk/scope/update",
+              "https://canvas.instructure.com/lti/account_lookup/scope/show",
+              "https://canvas.instructure.com/lti/data_services/scope/create",
+              "https://canvas.instructure.com/lti/data_services/scope/show",
+              "https://canvas.instructure.com/lti/data_services/scope/update",
+              "https://canvas.instructure.com/lti/data_services/scope/list",
+              "https://canvas.instructure.com/lti/data_services/scope/destroy",
+              "https://canvas.instructure.com/lti/data_services/scope/list_event_types",
+              "https://canvas.instructure.com/lti/feature_flags/scope/show"
+          ],
+          "extensions": [
+              {
+                  "domain": "dda4c7f9ba7f.ngrok.io",
+                  "platform": "canvas.instructure.com",
+                  "settings": {
+                      "platform": "canvas.instructure.com",
+                      "placements": [
+                          {
+                              "default": "disabled",
+                              "placement": "course_navigation",
+                              "message_type": "LtiResourceLinkRequest",
+                              "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/"
+                          }
+                      ]
+                  },
+                  "privacy_level": "public"
+              }
+          ],
+          "public_jwk": {},
+          "description": "This is LTI key for LTI1.3",
+          "custom_fields": {
+              "user_username": "$User.username",
+              "canvas_course_id": "$Canvas.course.id"
+          },
+          "public_jwk_url": "https://dda4c7f9ba7f.ngrok.io/lti/jwks/",
+          "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/",
+          "oidc_initiation_url": "https://dda4c7f9ba7f.ngrok.io/lti/login/"
+      }
       ```
 
   * Change "State" from OFF to ON for the new created key
