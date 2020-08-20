@@ -21,6 +21,51 @@ Define or update the MyLA settings required for LTI support.
         ".ngrok.io"
     ],
 ```
+
+# Generate Keys
+
+The following Python program generates public and private RS256 key pair, then uses the public key to generate a public JWKS.
+
+```python
+# Prerequisites:
+#   pip install pycryptodome
+#   pip install jwcrypto
+import json
+
+from Crypto.PublicKey import RSA
+from jwcrypto.jwk import jwk
+
+private_key_output_filename = 'jwtRS256.key'
+public_key_output_filename = private_key_output_filename + '.pub'
+jwk_output_filename = 'public.jwk.json'
+
+print('Generating private and public keys...')
+key = RSA.generate(4096)
+
+print('Preparing private and public key strings...')
+private_key = key.exportKey()
+public_key = key.publickey().exportKey()
+
+print(f'Writing private key to file "{private_key_output_filename}"...')
+with open(private_key_output_filename, 'w') as f:
+    f.writelines((private_key.decode('utf-8'), '\n'))
+
+print(f'Writing public key to file "{public_key_output_filename}"...')
+with open(public_key_output_filename, 'w') as f:
+    f.writelines((public_key.decode('utf-8'), '\n'))
+
+jwk_obj = jwk.from_pem(public_key)
+public_jwk = json.loads(jwk_obj.export_public())
+public_jwk['alg'] = 'RS256'
+public_jwk['use'] = 'sig'
+
+print(f'Writing JWK to file "{jwk_output_filename}"...')
+with open(jwk_output_filename, 'w') as f:
+    f.writelines((json.dumps(public_jwk), '\n'))
+```
+
+<!-- The following are the old sections about generating keys.  Remove them once additional confirmation of new key generation program has been received. -->
+<!--
 # Generating your own public and private JWT RS256 key
 
 Generate a public and private JWT RS256 key pair.
@@ -71,48 +116,8 @@ with open(jwks_output_filename, 'w') as f:
 ```
 
 Save the print output to `public.jwk.json`
-
-# NEW - Generate All Keys with Python
-
-This section needs verification.  The following program could probably stand some simplification.  Once verified, this program should be added to the repo as an executable.
-
-```python
-# Prerequisites:
-#   pip install pycryptodome
-#   pip install jwcrypto
-import json
-
-from Crypto.PublicKey import RSA
-from jwcrypto.jwk import jwk
-
-private_key_output_filename = 'jwtRS256.key'
-public_key_output_filename = private_key_output_filename + '.pub'
-jwk_output_filename = 'public.jwk.json'
-
-print('Generating private and public keys...')
-key = RSA.generate(4096)
-
-print('Preparing private and public key strings...')
-private_key = key.exportKey()
-public_key = key.publickey().exportKey()
-
-print(f'Writing private key to file "{private_key_output_filename}"...')
-with open(private_key_output_filename, 'w') as f:
-    f.writelines((private_key.decode('utf-8'), '\n'))
-
-print(f'Writing public key to file "{public_key_output_filename}"...')
-with open(public_key_output_filename, 'w') as f:
-    f.writelines((public_key.decode('utf-8'), '\n'))
-
-jwk_obj = jwk.from_pem(public_key)
-public_jwk = json.loads(jwk_obj.export_public())
-public_jwk['alg'] = 'RS256'
-public_jwk['use'] = 'sig'
-
-print(f'Writing JWK to file "{jwk_output_filename}"...')
-with open(jwk_output_filename, 'w') as f:
-    f.writelines((json.dumps(public_jwk), '\n'))
-```
+-->
+<!-- End of old keygen section -->
 
 # Configure security settings
 
