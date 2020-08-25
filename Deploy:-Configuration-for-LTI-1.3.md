@@ -131,10 +131,16 @@ Save the print output to `public.jwk.json`
 
 # Configure LTI settings
 
+**_NOTE_** – The hostname `dda4c7f9ba7f.ngrok.io` appears several times in the following configuration settings. It must be replaced with the hostname of the computer on which MyLA is being tested.
+
+
 * There are a number of LTI settings including 
-  * `"STUDENT_DASHBOARD_LTI" : true`
-    * This setting actually turns it on
-  * Creating Developer keys go to Canvas, instruction [are here](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140) 
+  * `"STUDENT_DASHBOARD_LTI" : true`  
+    This setting enables LTI support.
+
+* Create Developer keys (Go to Canvas "Key Settings" page, following [these instructions](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140))
+* Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
+* Manual Entry method
     * Redirect URIs: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
     * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
     * OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
@@ -144,19 +150,32 @@ Save the print output to `public.jwk.json`
     * Additional Settings
       * Domain: `dda4c7f9ba7f.ngrok.io`
       * Additional Settings Custom Fields
-        ```
-        user_username=$User.username
-        canvas_user_id=$Canvas.user.id
-        canvas_course_id=$Canvas.course.id
-        ```
+
+          ```
+          user_username=$User.username
+          canvas_user_id=$Canvas.user.id
+          canvas_course_id=$Canvas.course.id
+          ```
+
       * Privacy Level: Public
     * Placements: Choose **"Course Navigation"** only, remove any others added by default
       * Course Navigation section
         * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
    
-      Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default or simply copy and paste the following JSON by selecting that option.
+    * Click the "Save" button
+    * Find the new key and click the pencil icon to edit it.
+    * Select the "Paste JSON" method if it's not selected already
+    * In the "LTI 1.3 Configuration" field, find the "placements" array
+    * In that array, add the following to the first object:  
+
+        ```
+        "default": "disabled",
+        ```
+        
+        That will prevent the tool from being installed in courses by default.
       
-      **_NOTE_** – The hostname `dda4c7f9ba7f.ngrok.io` appears five times in the following JSON. It must be replaced with the hostname of the computer on which MyLA is being tested.
+* Paste JSON method
+  * Copy the following JSON and paste into the "LTI 1.3 Configuration" field
 
       ```json
       {
@@ -199,6 +218,7 @@ Save the print output to `public.jwk.json`
           "description": "This is LTI key for LTI1.3",
           "custom_fields": {
               "user_username": "$User.username",
+              "canvas_user_id": "$Canvas.user.id",
               "canvas_course_id": "$Canvas.course.id"
           },
           "public_jwk_url": "https://dda4c7f9ba7f.ngrok.io/lti/jwks/",
@@ -207,42 +227,42 @@ Save the print output to `public.jwk.json`
       }
       ```
 
-  * Change "State" from OFF to ON for the new created key
-  * Install the LTI APP to your course/subaccount/root account as you like, since with the default: diabled option the tool won't enabled in course navigation
-  * Create new External App: "Settings -> Apps -> +App"
-  * Choose "Configuration Type: by ClientID"
-  * Insert "ClientID" from the created Key (value from Details column)
-  * Update settings in MyLA `env.json`
+* Change "State" from OFF to ON for the new created key
+* Install the LTI APP to your course/subaccount/root account as you like, since with the default: diabled option the tool won't enabled in course navigation
+* Create new External App: "Settings -> Apps -> +App"
+* Choose "Configuration Type: by ClientID"
+* Insert "ClientID" from the created Key (value from Details column)
+* Update settings in MyLA `env.json`
 
-     ```json
-     "https://canvas.instructure.com": [{
+    ```json
+    "https://canvas.instructure.com": [{
     "default": true,
-
+    
     // from Canvas: Developer Keys -> value from Details column
     "client_id": "10000000000004",
-
+    
     // static URL
     "auth_login_url": "http://canvas.docker/api/lti/authorize_redirect",
-
+    
     // static URL
     "auth_token_url": "http://canvas.docker/login/oauth2/token",  
-
+    
     // static URL to get Platform's public key
     "key_set_url": "http://canvas.docker/api/lti/security/jwks",
-
+    
     // instead of fetch key_set_url every launch we may just insert static JWKS here
     "key_set": null,
-
+    
     // Tool's private key 
     "private_key_file": "private.key",
-
+    
     // Tool's public key 
     "public_key_file": "public.key",
-
+    
     // copy deployment ID. Go To Canvas external App where installed, Right click on the setting icon and click "Deployment ID"
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
-     }]
-     ```
+    }]
+    ```
 
 * Enable the LTI from the Course navigation, Depending on where you have installed the LTI tool ( course/ root account/ subaccount) 
   * go to course of your choice     
@@ -250,7 +270,7 @@ Save the print output to `public.jwk.json`
   * Enabled the MYLA tool and save
   * course will appear in Left navigation    
 
-After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect.
+**_After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect._**
 
 # Testing
 
