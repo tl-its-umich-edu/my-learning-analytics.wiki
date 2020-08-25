@@ -232,7 +232,7 @@ Save the print output to `public.jwk.json`
 * Create new External App: "Settings -> Apps -> +App"
 * Choose "Configuration Type: by ClientID"
 * Insert "ClientID" from the created Key (value from Details column)
-* Update settings in MyLA `env.json`
+* Update settings in `LTI_CONFIG` section of `env.json`
 
     ```json
     "https://canvas.instructure.com": [{
@@ -259,16 +259,16 @@ Save the print output to `public.jwk.json`
     // Tool's public key 
     "public_key_file": "public.key",
     
-    // copy deployment ID. Go To Canvas external App where installed, Right click on the setting icon and click "Deployment ID"
+    // copy deployment ID. Go To Canvas external App where installed, click on the setting button (a gear icon, similar to "⚙️") and click "Deployment Id"
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
     }]
     ```
 
-* Enable the LTI from the Course navigation, Depending on where you have installed the LTI tool ( course/ root account/ subaccount) 
-  * go to course of your choice     
-  * Setting -> Navigation
-  * Enabled the MYLA tool and save
-  * course will appear in Left navigation    
+* Enable the LTI from the Course navigation, depending on where you have installed the LTI tool (course, root account, or subaccount) 
+  * Go to the course where MyLA was installed
+  * Settings -> Navigation
+  * Enable the MyLA tool and save
+  * Tool will appear in left navigation    
 
 **_After the configuration changes are complete, the MyLA Docker pods will probably need to be restarted in order for them to take effect._**
 
