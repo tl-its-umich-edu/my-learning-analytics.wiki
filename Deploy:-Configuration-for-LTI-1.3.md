@@ -279,6 +279,5 @@ Then if you "Act as a User" in that course in Canvas, click the link in the Navi
 
 When developing locally with ngrok and webpack watch mode the initial launch takes time since the `main-*.js` is not compressed in watch mode. This shouldn't be an issue when running in prod mode 
 
-## PYTI1.3 library
-MyLA use a 3rd party library that implements LTI1.3 flows and validation, so should ever to the package [documentation](https://github.com/dmitry-viskov/pylti1.3)  
-
+## pylti1.3 module
+MyLA uses a third party module that implements LTI 1.3 workflows and validation. See the [pylti1.3 GitHub repo](https://github.com/dmitry-viskov/pylti1.3) for additional documentation.
