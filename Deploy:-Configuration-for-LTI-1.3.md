@@ -24,7 +24,11 @@ Define or update the MyLA settings required for LTI support.
 
 # Generate Keys
 
-The following Python program generates public and private RS256 key pair, then uses the public key to generate a public JWKS.
+The Python program below generates public and private RS256 key pair, then uses the public key to generate a public JWKS.  Run it to produce the following key files:
+
+* `jwtRS256.key`
+* `jwtRS256.key.pub`
+* `public.jwk.json`
 
 ```python
 # Prerequisites:
