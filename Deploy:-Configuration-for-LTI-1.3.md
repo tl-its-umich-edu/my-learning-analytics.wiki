@@ -139,16 +139,17 @@ Save the print output to `public.jwk.json`
     * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
     * OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
     * JWK Method: Public JWK URL
-    * Public JWK URL: `https://dda4c7f9ba7f.ngrok.io/lti/jwks/`
+      * Public JWK URL: `https://dda4c7f9ba7f.ngrok.io/lti/jwks/`
     * LTI Advantage Services: **Enable all toggles**
-    * Additional Settings: Domain: `dda4c7f9ba7f.ngrok.io`
-    * Privacy Level: This needs to be switched to "Public" from the "Private" default.
-    * Additional Settings Custom Fields
-      ```
-      user_username=$User.username
-      canvas_user_id=$Canvas.user.id
-      canvas_course_id=$Canvas.course.id
-      ```
+    * Additional Settings
+      * Domain: `dda4c7f9ba7f.ngrok.io`
+      * Additional Settings Custom Fields
+        ```
+        user_username=$User.username
+        canvas_user_id=$Canvas.user.id
+        canvas_course_id=$Canvas.course.id
+        ```
+      * Privacy Level: Public
     * Placements: Choose **"Course Navigation"**
     * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
    
