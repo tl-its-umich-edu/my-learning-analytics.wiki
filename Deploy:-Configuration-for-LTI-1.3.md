@@ -150,8 +150,9 @@ Save the print output to `public.jwk.json`
         canvas_course_id=$Canvas.course.id
         ```
       * Privacy Level: Public
-    * Placements: Choose **"Course Navigation"**
-    * Course Navigation Selection / Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
+    * Placements: Choose **"Course Navigation"** only, remove any others added by default
+      * Course Navigation section
+        * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
    
       Hit Save after saving and change the placement section to have `default: disabled` otherwise the tools will be installed by default or simply copy and paste the following JSON by selecting that option.
       
