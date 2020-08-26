@@ -260,10 +260,10 @@ Save the print output to `public.jwk.json`
     "key_set": null,
     
     // Tool's private key 
-    "private_key_file": "private.key",
+    "private_key_file": "/secrets/private.key",
     
     // Tool's public key 
-    "public_key_file": "public.key",
+    "public_key_file": "/secrets/public.key",
     
     // copy deployment ID. Go To Canvas external App where installed, click on the setting button (a gear icon, similar to "⚙️") and click "Deployment Id"
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
