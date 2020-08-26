@@ -68,6 +68,12 @@ with open(jwk_output_filename, 'w') as f:
     f.writelines((json.dumps(public_jwk), '\n'))
 ```
 
+## ⚠️ Problem: Where do key files go?
+
+* After the various key files are generated, where should they be installed to be accessible by the application?
+* The public and private key file names generated are `jwtRS256.key` and `jwtRS256.key.pub`, but the only key file names mentioned in the config file are `private.key` and `public.key`.  Are these the same files?
+* The JWK file name `public.jwk.json` is never mentioned in the config file. Is it ever used?  Where?  How?
+
 <!-- The following are the old sections about generating keys.  Remove them once additional confirmation of new key generation program has been received. -->
 <!--
 # Generating your own public and private JWT RS256 key
