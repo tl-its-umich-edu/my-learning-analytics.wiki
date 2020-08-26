@@ -248,13 +248,13 @@ Save the print output to `public.jwk.json`
     "client_id": "10000000000004",
     
     // static URL
-    "auth_login_url": "http://canvas.docker/api/lti/authorize_redirect",
+    "auth_login_url": "http://canvas.instructure.com/api/lti/authorize_redirect",
     
     // static URL
-    "auth_token_url": "http://canvas.docker/login/oauth2/token",  
+    "auth_token_url": "http://canvas.instructure.com/login/oauth2/token",  
     
     // static URL to get Platform's public key
-    "key_set_url": "http://canvas.docker/api/lti/security/jwks",
+    "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
     
     // instead of fetch key_set_url every launch we may just insert static JWKS here
     "key_set": null,
