@@ -1,3 +1,11 @@
+# 🚧 Under Construction
+
+This document is for a new feature of MyLA, LTI v1.3 support.  It has mostly been used in development environments on developers' local computers.  As such, although this document covers everything necessary for configuring it in production environments, most of the examples herein have development values.
+
+The intention is to continue updating this document so that its first section(s) are for configuring MyLA for production environments and later section(s) for development.
+
+Your patience while these updates are made is appreciated.  Your feedback is welcome.
+
 # For local testing install ngrok
 
 ngrok is a utility to direct Internet queries to a dynamic address to be redirected to a specified port number on your computer.  This is required so Canvas can refer to your localhost with an HTTPS link.
@@ -151,35 +159,38 @@ Save the print output to `public.jwk.json`
     * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
     * OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
     * JWK Method: Public JWK URL
+      
       * Public JWK URL: `https://dda4c7f9ba7f.ngrok.io/lti/jwks/`
     * LTI Advantage Services: **Enable all toggles**
     * Additional Settings
-      * Domain: `dda4c7f9ba7f.ngrok.io`
-      * Additional Settings Custom Fields
-
+      
+    * Domain: `dda4c7f9ba7f.ngrok.io`
+  * Additional Settings Custom Fields
+    
           ```
           user_username=$User.username
           canvas_user_id=$Canvas.user.id
           canvas_course_id=$Canvas.course.id
-          ```
-
+      ```
+      
       * Privacy Level: Public
     * Placements: Choose **"Course Navigation"** only, remove any others added by default
       * Course Navigation section
-        * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
-   
+       * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
+      
     * Click the "Save" button
     * Find the new key and click the pencil icon to edit it.
     * Select the "Paste JSON" method if it's not selected already
     * In the "LTI 1.3 Configuration" field, find the "placements" array
-    * In that array, add the following to the first object:  
-
+    ```
+* In that array, add the following to the first object:  
+  
         ```
         "default": "disabled",
         ```
         
         That will prevent the tool from being installed in courses by default.
-      
+    
 * Paste JSON method
   * Copy the following JSON and paste into the "LTI 1.3 Configuration" field
 
