@@ -74,9 +74,9 @@ Define or update the MyLA settings required for LTI support.
 
 The Python program below generates public and private RS256 key pair, then uses the public key to generate a public JWKS.  Run it to produce the following key files:
 
-* `jwtRS256.key`
-* `jwtRS256.key.pub`
-* `public.jwk.json`
+* `private.pem`
+* `public.pem`
+* `public-jwk.json`
 
 ```python
 # Prerequisites:
@@ -87,9 +87,9 @@ import json
 from Crypto.PublicKey import RSA
 from jwcrypto.jwk import jwk
 
-private_key_output_filename = 'jwtRS256.key'
-public_key_output_filename = private_key_output_filename + '.pub'
-jwk_output_filename = 'public.jwk.json'
+private_key_output_filename = 'private.pem'
+public_key_output_filename = 'public.pem'
+jwk_output_filename = 'public-jwk.json'
 
 print('Generating private and public keys...')
 key = RSA.generate(4096)
@@ -116,14 +116,9 @@ with open(jwk_output_filename, 'w') as f:
     f.writelines((json.dumps(public_jwk), '\n'))
 ```
 
-## ⚠️ Problem: Where do key files go?
+Install the generated key files in the same directory as the `env.json` configuration file for MyLA.
 
-* After the various key files are generated, where should they be installed to be accessible by the application? 
- >  Answer: Same location where `env.json` is served up
-* The public and private key file names generated are `jwtRS256.key` and `jwtRS256.key.pub`, but the only key file names mentioned in the config file are `private.key` and `public.key`.  Are these the same files? 
- > Answer: Yes, Renamed it for easy understanding
-* The JWK file name `public.jwk.json` is never mentioned in the config file. Is it ever used?  Where?  How? 
-> Answer: You can use the content `public.jwk.json` during the Canvas LTI dev Key configuration. There is an option JWK Method by Public JWK or Public JWK URL. If you choose Public JWK, paste the content of the `public.jwk.json` or if you chose Public JWK URL chose option like this https://910116a4554d.ngrok.io/lti/jwks/ (MYLA code enabled this `/lti/jwks` api in `url.py`
+When configuring MyLA's LTI support, either the public key `public.pem` or the JWK `public-jwk.json` may be used.  This will be explained more below.
 
 # Configure security settings
 
@@ -239,37 +234,50 @@ with open(jwk_output_filename, 'w') as f:
 * Insert "ClientID" from the created Key (value from Details column)
 * Update settings in `LTI_CONFIG` section of `env.json`
 
+    > 💡 – Use the  public-jwk.json key file during the Canvas LTI dev
+    > Key configuration. There is an option JWK Method by Public JWK or
+    > Public JWK URL. If you choose Public JWK, paste the content of the
+    > public-jwk.json or if you chose Public JWK URL chose option like
+    > this https://dda4c7f9ba7f.ngrok.io/lti/jwks/
+
     ```json
-    "https://canvas.instructure.com": [{
-    "default": true,
+    "https://canvas.instructure.com": [
+      {
+        "/* requests without ID from this platform use this config by default": "*/",
+        "default": true,
+        
+        "/* from Canvas: Developer Keys -> value from Details column": "*/",
+        "client_id": "10000000000004",
+        
+        "/* static auth_login_url URL from this platform": "*/",
+        "auth_login_url": "http://canvas.instructure.com/api/lti/authorize_redirect",
     
-    // from Canvas: Developer Keys -> value from Details column
-    "client_id": "10000000000004",
-    
-    // static URL
-    "auth_login_url": "http://canvas.instructure.com/api/lti/authorize_redirect",
-    
-    // static URL
-    "auth_token_url": "http://canvas.instructure.com/login/oauth2/token",  
-    
-    // static URL to get Platform's public key
-    "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
-    
-    // instead of fetch key_set_url every launch we may just insert static JWKS here
-    "key_set": null,
-    
-    // Tool's private key 
-    "private_key_file": "/secrets/private.key",
-    
-    // Tool's public key 
-    "public_key_file": "/secrets/public.key",
-    
-    // copy deployment ID. Go To Canvas external App where installed, click on the setting button (a gear icon, similar to "⚙️") and click "Deployment Id"
-    "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
-    }]
+        "/* static auth_token_url URL from this platform": "*/",
+        "auth_token_url": "http://canvas.instructure.com/login/oauth2/token",
+        
+        "/* static URL to get public key from this platform": "*/",
+        "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
+        
+        "/* instead of fetch key_set_url every launch we may just insert static JWKS here": "*/",
+        "key_set": null,
+        
+        "/* this tool's private key ": "*/",
+        "private_key_file": "/secrets/private.pem",
+        
+        "/* this tool's public key ": "*/",
+        "public_key_file": "/secrets/public.pem",
+        
+        "/* Go to Canvas where this tool installed, click on the setting button (a gear icon, similar to '⚙️'), click 'Deployment Id', copy it, and paste here": "*/",
+        "deployment_ids": [
+          "6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"
+        ]
+      }
+    ]
     ```
 
-* Enable the LTI from the Course navigation, depending on where you have installed the LTI tool (course, root account, or subaccount) 
+    
+
+* Enable the LTI in the Course navigation, depending on where you have installed the LTI tool (course, root account, or subaccount) 
   * Go to the course where MyLA was installed
   * Settings -> Navigation
   * Enable the MyLA tool and save
