@@ -82,61 +82,6 @@ with open(jwk_output_filename, 'w') as f:
 * The public and private key file names generated are `jwtRS256.key` and `jwtRS256.key.pub`, but the only key file names mentioned in the config file are `private.key` and `public.key`.  Are these the same files?
 * The JWK file name `public.jwk.json` is never mentioned in the config file. Is it ever used?  Where?  How?
 
-<!-- The following are the old sections about generating keys.  Remove them once additional confirmation of new key generation program has been received. -->
-<!--
-# Generating your own public and private JWT RS256 key
-
-Generate a public and private JWT RS256 key pair.
-
-## Using shell utilities
-
-```
-# Use "-P" option to create without passphrase
-ssh-keygen -t rsa -b 4096 -P '' -m PEM -f jwtRS256.key
-openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
-cat jwtRS256.key
-cat jwtRS256.key.pub
-```
-
-## Using Python
-
-The key pair generation can be done using Python with the pycryptodome module.
-
-```python
-# Prerequisite: pip install pycryptodome
-from Crypto.PublicKey import RSA
-
-key = RSA.generate(4096)
-private_key = key.exportKey()
-public_key = key.publickey().exportKey()
-```
-
-# Generate Public JWKS
-
-```python
-# Prerequisite: pip install jwcrypto
-import json
-from jwcrypto.jwk import jwk
-
-jwks_output_filename = 'public.jwk.json'
-
-with open('jwtRS256.key.pub') as f:
-    public_key = f.read()
-
-jwk_obj = jwk.from_pem(public_key.encode('utf-8'))
-public_jwk = json.loads(jwk_obj.export_public())
-public_jwk['alg'] = 'RS256'
-public_jwk['use'] = 'sig'
-
-print(f'Writing to file "{jwks_output_filename}"...')
-with open(jwks_output_filename, 'w') as f:
-    f.writelines((json.dumps(public_jwk), '\n'))
-```
-
-Save the print output to `public.jwk.json`
--->
-<!-- End of old keygen section -->
-
 # Configure security settings
 
 * The CSP block of the settings can be copied and should work "as-is". ngrok.io is part of those settings but would change for your production server.
