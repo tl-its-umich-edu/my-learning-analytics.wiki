@@ -6,15 +6,55 @@ The intention is to continue updating this document so that its first section(s)
 
 Your patience while these updates are made is appreciated.  Your feedback is welcome.
 
-# For local testing install ngrok
+# Dev: Install Server
 
-ngrok is a utility to direct Internet queries to a dynamic address to be redirected to a specified port number on your computer.  This is required so Canvas can refer to your localhost with an HTTPS link.
+LTI 1.3 requires the LMS client to contact the tool server.  That means when MyLA runs on a computer in a development environment, it needs to be available online in a way that the LMS can contact it via HTTPS.  There are a number of ways that can be accomplished, but the easiest is to install [ngrok](https://ngrok.com/) and run it.  It will dynamically create a hostname for the application and give a URL for it that can be accessed anywhere online.  Requests to that URL will be forwarded to the local computer through a network tunnel.
 
-  * On macOS you can install with homebrew `brew cask install ngrok` or with their package.
-  * It looks like `npm install -g ngrok` might also work
-* Start ngrok with `ngrok http 5001`
-  * This forwards HTTP requests to 5001, it will have a bunch of logging information.
-  * It also opens a helpful request inspection interface to aid with debugging at http://localhost:4040
+* Follow the installation instructions on the [ngrok download page](https://ngrok.com/download).
+
+  * Alternate installation methods (may not be officially supported by ngrok.com):
+
+    ```sh
+    # using Homebrew on macOS
+    brew cask install ngrok
+    
+    # using npm
+    npm install ngrok
+    ```
+
+* Start MyLA on the local computer using Docker: 
+
+  ```sh
+  docker-compose up
+  ```
+
+  It runs on port 5001 by default.
+
+* Start a ngrok forwarding tunnel:
+  ```sh
+  ngrok http 5001
+  ```
+  
+  > 💡 – ngrok's "http" tunnel automatically handles both HTTP and HTTPS.
+  
+  While ngrok runs, it offers some helpful troubleshooting and debugging interfaces:
+  
+  * https://dashboard.ngrok.com/status/tunnels – Shows the active forwarding tunnels for the local computer.  This requires free registration with ngrok.com.  Additional features become available with a paid registration.
+  
+  * http://127.0.0.1:4040 – View the incoming requests and inspect them.
+  
+  * To programmatically get the URL of the first running tunnel:
+  
+    ```sh
+    # if jq is installed
+    curl --silent http://127.0.0.1:4040/api/tunnels | jq -r '.tunnels[0].public_url'
+    
+    # without jq
+    curl -s http://127.0.0.1:4040/api/tunnels | sed 's/^.*"public_url":"\([^"]*\)".*$/\1/'
+    ```
+
+
+
 # Configure MyLA
 
 Define or update the MyLA settings required for LTI support.
@@ -22,7 +62,7 @@ Define or update the MyLA settings required for LTI support.
   * This assumes you've setup MyLA according to the README first
   * Configure ALLOWED_HOSTS to add ".ngrok.io" to the array like
 
-```    
+```    json
 "ALLOWED_HOSTS": [
         "127.0.0.1",
         "localhost",
