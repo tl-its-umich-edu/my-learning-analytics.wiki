@@ -118,9 +118,12 @@ with open(jwk_output_filename, 'w') as f:
 
 ## ⚠️ Problem: Where do key files go?
 
-* After the various key files are generated, where should they be installed to be accessible by the application?
-* The public and private key file names generated are `jwtRS256.key` and `jwtRS256.key.pub`, but the only key file names mentioned in the config file are `private.key` and `public.key`.  Are these the same files?
-* The JWK file name `public.jwk.json` is never mentioned in the config file. Is it ever used?  Where?  How?
+* After the various key files are generated, where should they be installed to be accessible by the application? 
+ >  Answer: Same location where `env.json` is served up
+* The public and private key file names generated are `jwtRS256.key` and `jwtRS256.key.pub`, but the only key file names mentioned in the config file are `private.key` and `public.key`.  Are these the same files? 
+ > Answer: Yes, Renamed it for easy understanding
+* The JWK file name `public.jwk.json` is never mentioned in the config file. Is it ever used?  Where?  How? 
+> Answer: You can use the content `public.jwk.json` during the Canvas LTI dev Key configuration. There is an option JWK Method by Public JWK or Public JWK URL. If you choose Public JWK, paste the content of the `public.jwk.json` or if you chose Public JWK URL chose option like this https://910116a4554d.ngrok.io/lti/jwks/ (MYLA code enabled this `/lti/jwks` api in `url.py`
 
 # Configure security settings
 
