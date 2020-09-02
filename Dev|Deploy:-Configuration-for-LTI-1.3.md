@@ -177,11 +177,12 @@ When configuring MyLA's LTI support, either the public key `public.pem` or the J
 * Paste JSON method
   * Change the following JSON replacing the 4 instances of dda4c7f9ba7f.ngrok.io with whatever your hostname is
   * The redirect URI on the left would still be https://dda4c7f9ba7f.ngrok.io/lti/launch/ (Also replaced with your hostname)
+  * You may also want to change the title in this JSON
   * Make the replacements after copying the following JSON and paste into the "LTI 1.3 Configuration" field
 
       ```json
       {
-          "title": "TestLTI3",
+          "title": "My Learning Analytics Test",
           "scopes": [
               "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem",
               "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem.readonly",
@@ -230,7 +231,7 @@ When configuring MyLA's LTI support, either the public key `public.pem` or the J
       ```
 
 * Change "State" from OFF to ON for the new created key
-* Install the LTI APP to your course/subaccount/root account as you like, since with the default: diabled option the tool won't enabled in course navigation
+* Install the LTI APP to your course/subaccount/root account as you like, since with the default: disabled option the tool won't enabled in course navigation
 * Create new External App: "Settings -> Apps -> +App"
 * Choose "Configuration Type: by ClientID"
 * Insert "ClientID" from the created Key (value from Details column)
