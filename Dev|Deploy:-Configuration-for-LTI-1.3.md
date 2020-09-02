@@ -175,7 +175,9 @@ When configuring MyLA's LTI support, either the public key `public.pem` or the J
         That will prevent the tool from being installed in courses by default.
     
 * Paste JSON method
-  * Copy the following JSON and paste into the "LTI 1.3 Configuration" field
+  * Change the following JSON replacing the 4 instances of dda4c7f9ba7f.ngrok.io with whatever your hostname is
+  * The redirect URI on the left would still be https://dda4c7f9ba7f.ngrok.io/lti/launch/ (Also replaced with your hostname)
+  * Make the replacements after copying the following JSON and paste into the "LTI 1.3 Configuration" field
 
       ```json
       {
