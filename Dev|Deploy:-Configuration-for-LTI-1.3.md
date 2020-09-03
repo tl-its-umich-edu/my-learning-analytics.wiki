@@ -131,7 +131,7 @@ When configuring MyLA's LTI support, either the public key `public.pem` or the J
 
 # Configure LTI settings
 
-**_NOTE_** – The hostname `dda4c7f9ba7f.ngrok.io` appears several times in the following configuration settings. It must be replaced with the hostname of the computer on which MyLA is being tested.
+> ⚠️ – The hostname `dda4c7f9ba7f.ngrok.io` appears several times in the following configuration settings. It must be replaced with the hostname of the computer on which MyLA is being tested.
 
 
 * There are a number of LTI settings including 
@@ -197,6 +197,14 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
 
   * Change the `title` and `description` attributes, if desired.
 
+  * 
+
+    Use the public-jwk.json key file during the Canvas LTI dev
+    Key configuration. There is an option JWK Method by Public JWK or
+    Public JWK URL. If you choose Public JWK, paste the content of the
+    public-jwk.json or if you chose Public JWK URL chose option like
+    this https://dda4c7f9ba7f.ngrok.io/lti/jwks/
+
   ```json
   {
       "title": "My Learning Analytics Test",
@@ -259,11 +267,10 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
 
 * Update settings in `LTI_CONFIG` section of `env.json`
 
-  > 💡 – Use the public-jwk.json key file during the Canvas LTI dev
-  > Key configuration. There is an option JWK Method by Public JWK or
-  > Public JWK URL. If you choose Public JWK, paste the content of the
-  > public-jwk.json or if you chose Public JWK URL chose option like
-  > this https://dda4c7f9ba7f.ngrok.io/lti/jwks/
+  > 💡 – In the near future, the LTI specifications will **_require_**
+  > JWK to be specified by **_URL only_**.  To ensure compatibility,
+  > use only the `key_set_url` property to provide a URL to Canvas'
+  > JWK.  Do not use the `key_set` property.
 
   ```json
   "https://canvas.instructure.com": [
@@ -282,9 +289,6 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
       
       "/* static URL to get public key from this platform": "*/",
       "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
-      
-      "/* instead of fetch key_set_url every launch we may just insert static JWKS here": "*/",
-      "key_set": null,
       
       "/* this tool's private key ": "*/",
       "private_key_file": "/secrets/private.pem",
