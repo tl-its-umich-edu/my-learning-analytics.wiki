@@ -322,6 +322,10 @@ Then if you "Act as a User" in that course in Canvas, click the link in the Navi
 
 When developing locally with ngrok and webpack watch mode the initial launch takes time since the `main-*.js` is not compressed in watch mode. This shouldn't be an issue when running in prod mode 
 
+## Enabling/Disabling the standard backend
+
+There is a setting `ENABLE_BACKEND_LOGIN` which is set to `False` now if LTI or SAML are enabled. If you set this to `True` the standard internal login/logout will work. This should probably only be enabled for testing.
+
 ## pylti1.3 module
 
 MyLA uses a third party module that implements LTI 1.3 workflows and validation. See the [pylti1.3 GitHub repo](https://github.com/dmitry-viskov/pylti1.3) for additional documentation.
