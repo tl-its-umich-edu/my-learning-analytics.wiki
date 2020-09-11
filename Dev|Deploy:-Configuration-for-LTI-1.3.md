@@ -62,24 +62,50 @@ LTI 1.3 requires the LMS client to contact the tool server.  That means when MyL
 
 Define or update the MyLA settings required for LTI support.
 
-  * This assumes you've setup MyLA according to the README first
-  * Configure ALLOWED_HOSTS to add ".ngrok.io" to the array like
+  * First, configure MyLA according to the project's `README.md`
+  * Add `.ngrok.io` to the `ALLOWED_HOSTS` array:
 
-```    json
-"ALLOWED_HOSTS": [
-        "127.0.0.1",
-        "localhost",
-        ".ngrok.io"
-    ],
-```
+    ```json
+    "ALLOWED_HOSTS": [
+            "127.0.0.1",
+            "localhost",
+            ".ngrok.io"
+        ],
+    ```
 
 # Generate Keys
 
-The Python program below generates public and private RS256 key pair, then uses the public key to generate a public JWKS.  Run it to produce the following key files:
+To enable LTI launch requests, MyLA needs a public and private RS256 key pair in PEM format.  For some LTI features, the LMS need to use a JWK format of the public key to communicate with MyLA, so that may be needed as well.  For the most part, the JWK public key should not be used.  It's safer to give a URL to MyLA's `/lti/jwks/`  service instead.  It is still generated here mostly for the purposes of troubleshooting the configuration. 
 
-* `private.pem`
-* `public.pem`
-* `public-jwk.json`
+> 💡 – When configuring MyLA's LTI support it is important to note that the two formats of public keys are used for different purposes.
+>
+> * The public key PEM is used for LTI launch requests.
+> * The public key JWK is used by the LMS for secure communication with an already running LTI.
+
+There are currently two ways to generate those three key files.
+
+## Django Management Tool
+
+MyLA includes a key generation program, `createkeys`, that can be run via the Django management tool, `manage.py`.  While MyLA is running in a Docker container, enter the following command to create key files:
+
+```sh
+docker exec -it student_dashboard python manage.py createkeys
+```
+
+The program will create the new key files in the same directory that holds the `env.json` configuration file.
+
+It will create three files with the suffixes `_private.pem`, `_public.pem`, and `_public-jwk.json`.  By default, the three files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a different name for the key files, use the `--basename` option:
+
+```sh
+docker exec -it student_dashboard python manage.py createkeys --basename example
+```
+
+That will create key files named `example_private.pem`, `example_public.pem`, and `example_public-jwk.json`.
+
+
+## Standalone Program
+
+The Python program below generates, the three key files required:
 
 ```python
 # Prerequisites:
@@ -88,11 +114,11 @@ The Python program below generates public and private RS256 key pair, then uses 
 import json
 
 from Crypto.PublicKey import RSA
-from jwcrypto.jwk import jwk
+from jwcrypto.jwk import JWK
 
-private_key_output_filename = 'private.pem'
-public_key_output_filename = 'public.pem'
-jwk_output_filename = 'public-jwk.json'
+private_key_output_filename = 'example_private.pem'
+public_key_output_filename = 'example_public.pem'
+jwk_output_filename = 'example_public-jwk.json'
 
 print('Generating private and public keys...')
 key = RSA.generate(4096)
@@ -109,19 +135,20 @@ print(f'Writing public key to file "{public_key_output_filename}"...')
 with open(public_key_output_filename, 'w') as f:
     f.writelines((public_key.decode('utf-8'), '\n'))
 
-jwk_obj = jwk.from_pem(public_key)
-public_jwk = json.loads(jwk_obj.export_public())
-public_jwk['alg'] = 'RS256'
-public_jwk['use'] = 'sig'
+jwk_obj = JWK.from_pem(publicKey)
+public_jwk = {
+    **json.loads(jwk_obj.export_public()),
+    **{'alg': 'RS256', 'use': 'sig'}
+}
 
 print(f'Writing JWK to file "{jwk_output_filename}"...')
 with open(jwk_output_filename, 'w') as f:
     f.writelines((json.dumps(public_jwk), '\n'))
 ```
 
-Install the generated key files in the same directory as the `env.json` configuration file for MyLA.
+That will create key files named `example_private.pem`, `example_public.pem`, and `example_public-jwk.json`.
 
-When configuring MyLA's LTI support, either the public key `public.pem` or the JWK `public-jwk.json` may be used.  This will be explained more below.
+Move the three key files to the same directory as the `env.json` configuration file for MyLA.
 
 # Configure security settings
 
@@ -131,7 +158,7 @@ When configuring MyLA's LTI support, either the public key `public.pem` or the J
 
 # Configure LTI settings
 
-> ⚠️ – The hostname `dda4c7f9ba7f.ngrok.io` appears several times in the following configuration settings. It must be replaced with the hostname of the computer on which MyLA is being tested.
+> ⚠️ – The hostname `EXAMPLE_NGROK_ID.ngrok.io` appears several times in the following configuration examples. It **_must_** be replaced with the hostname of the computer on which MyLA is being tested.
 
 
 * There are a number of LTI settings including 
@@ -144,23 +171,27 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
 
 ## Manual Entry method
 
-* Redirect URIs: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
+* Redirect URIs: `https://EXAMPLE_NGROK_ID.ngrok.io/lti/launch/`
 
-* Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`
+* Target Link URI: `https://EXAMPLE_NGROK_ID.ngrok.io/lti/launch/`
 
-* OpenID Connect Initiation Url: `https://dda4c7f9ba7f.ngrok.io/lti/login/`
+* OpenID Connect Initiation Url: `https://EXAMPLE_NGROK_ID.ngrok.io/lti/login/`
 
 * JWK Method: Public JWK URL
 
-  * Public JWK URL: `https://dda4c7f9ba7f.ngrok.io/lti/jwks/`
+  * Public JWK URL: `https://EXAMPLE_NGROK_ID.ngrok.io/lti/jwks/`  
+    
+    > 💡 – In the near future, the LTI specification will **_require_** JWK to be specified by **_URL only_**.  To ensure compatibility, do **_not_** paste the contents of the JWK into a configuration property.  Only use the  `public_jwk_url` property to provide a URL to MyLA's JWK, like `https://EXAMPLE_NGROK_ID.ngrok.io/lti/jwks/`.
+
 
 * LTI Advantage Services: **Enable all toggles**
 
 * Additional Settings
 
-* Domain: `dda4c7f9ba7f.ngrok.io`
 
-* Additional Settings Custom Fields
+  * Domain: `EXAMPLE_NGROK_ID.ngrok.io`
+
+  * Custom Fields
 
   ```txt
   user_username=$User.username
@@ -173,7 +204,7 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
   * Placements: Choose **"Course Navigation"** only, remove any others added by default
 
     * Course Navigation section
-    * Target Link URI: `https://dda4c7f9ba7f.ngrok.io/lti/launch/`  
+      * Target Link URI: `https://EXAMPLE_NGROK_ID.ngrok.io/lti/launch/`  
 
   * Click the "Save" button
 
@@ -197,13 +228,8 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
 
   * Change the `title` and `description` attributes, if desired.
 
-  * 
-
-    Use the public-jwk.json key file during the Canvas LTI dev
-    Key configuration. There is an option JWK Method by Public JWK or
-    Public JWK URL. If you choose Public JWK, paste the content of the
-    public-jwk.json or if you chose Public JWK URL chose option like
-    this https://dda4c7f9ba7f.ngrok.io/lti/jwks/
+  > 💡 – In the near future, the LTI specification will **_require_**
+  > JWK to be specified by **_URL only_**.  To ensure compatibility, do **_not_** paste the contents of the JWK into a configuration property.  Only use the  `public_jwk_url` property to provide a URL to MyLA's JWK, like `https://EXAMPLE_NGROK_ID.ngrok.io/lti/jwks/`.
 
   ```json
   {
@@ -226,7 +252,7 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
       ],
       "extensions": [
           {
-              "domain": "dda4c7f9ba7f.ngrok.io",
+              "domain": "EXAMPLE_NGROK_ID.ngrok.io",
               "platform": "canvas.instructure.com",
               "settings": {
                   "platform": "canvas.instructure.com",
@@ -235,7 +261,7 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
                           "default": "disabled",
                           "placement": "course_navigation",
                           "message_type": "LtiResourceLinkRequest",
-                          "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/"
+                          "target_link_uri": "https://EXAMPLE_NGROK_ID.ngrok.io/lti/launch/"
                       }
                   ]
               },
@@ -249,11 +275,13 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
           "canvas_user_id": "$Canvas.user.id",
           "canvas_course_id": "$Canvas.course.id"
       },
-      "public_jwk_url": "https://dda4c7f9ba7f.ngrok.io/lti/jwks/",
-      "target_link_uri": "https://dda4c7f9ba7f.ngrok.io/lti/launch/",
-      "oidc_initiation_url": "https://dda4c7f9ba7f.ngrok.io/lti/login/"
+      "public_jwk_url": "https://EXAMPLE_NGROK_ID.ngrok.io/lti/jwks/",
+      "target_link_uri": "https://EXAMPLE_NGROK_ID.ngrok.io/lti/launch/",
+      "oidc_initiation_url": "https://EXAMPLE_NGROK_ID.ngrok.io/lti/login/"
   }
   ```
+
+## For Either Method
 
 * Change "State" from OFF to ON for the newly created key
 
@@ -267,16 +295,11 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
 
 * Update settings in `LTI_CONFIG` section of `env.json`
 
-  > 💡 – In the near future, the LTI specifications will **_require_**
-  > JWK to be specified by **_URL only_**.  To ensure compatibility,
-  > use only the `key_set_url` property to provide a URL to Canvas'
-  > JWK.  Do not use the `key_set` property.
-
   ```json
   "https://canvas.instructure.com": [
     {
       "/* requests without ID from this platform use this config by default": "*/",
-      "default": true,
+    "default": true,
       
       "/* from Canvas: Developer Keys -> value from Details column": "*/",
       "client_id": "10000000000004",
@@ -291,10 +314,10 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
       "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
       
       "/* this tool's private key ": "*/",
-      "private_key_file": "/secrets/private.pem",
+      "private_key_file": "/secrets/example_private.pem",
       
       "/* this tool's public key ": "*/",
-      "public_key_file": "/secrets/public.pem",
+      "public_key_file": "/secrets/example_public.pem",
       
       "/* Go to Canvas where this tool installed, click on the setting button (a gear icon, similar to '⚙️'), click 'Deployment Id', copy it, and paste here": "*/",
       "deployment_ids": [
@@ -303,9 +326,9 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
     }
   ]
   ```
-
   
-
+  
+  
 * Enable the LTI in the Course navigation, depending on where you have installed the LTI tool (course, root account, or subaccount) 
 
   * Go to the course where MyLA was installed
