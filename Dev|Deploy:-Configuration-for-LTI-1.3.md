@@ -75,7 +75,7 @@ Define or update the MyLA settings required for LTI support.
 
 # Generate Keys
 
-To enable LTI launch requests, MyLA needs a public and private RS256 key pair in PEM format.  For some LTI features, the LMS need to use a JWK format of the public key to communicate with MyLA, so that may be needed as well.  For the most part, the JWK public key should not be used.  It's safer to give a URL to MyLA's `/lti/jwks/`  service instead.  It is still generated here mostly for the purposes of troubleshooting the configuration. 
+To enable LTI launch requests, MyLA needs a public and private RS256 key pair in PEM format.  For some LTI features, the LMS need to use a JWK format of the public key to communicate with MyLA, so that may be needed as well.  For the most part, the JWK public key should not be used.  It's safer to give a URL to MyLA's `/lti/jwks/`  service instead, which generates the JWK public key from the PEM public key on demand.  It is still generated here mostly for the purposes of troubleshooting the configuration. 
 
 > 💡 – When configuring MyLA's LTI support it is important to note that the two formats of public keys are used for different purposes.
 >
