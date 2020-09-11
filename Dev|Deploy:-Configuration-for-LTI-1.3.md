@@ -86,7 +86,7 @@ There are currently two ways to generate those three key files.
 
 ## Django Management Tool
 
-**_NEW_**: This section documents a new feature that will be available soon.
+> 🚧 – **_NEW_**: This section documents a new feature that will be available soon.
 
 MyLA includes a key generation program, `createkeys`, that can be run via the Django management tool, `manage.py`.  While MyLA is running in a Docker container, enter the following command to create key files:
 
@@ -107,7 +107,7 @@ That will create key files named `example_private.pem`, `example_public.pem`, an
 
 ## Standalone Program
 
-**_DEPRECATED_**: This section is deprecated and will be removed as soon as the feature described in the "Django Management Tool" section above becomes available.
+> 🚧 – **_DEPRECATED_**: This section is deprecated and will be removed as soon as the feature described in the "Django Management Tool" section above becomes available.
 
 The Python program below generates, the three key files required:
 
