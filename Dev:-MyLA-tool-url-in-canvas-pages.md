@@ -1,6 +1,6 @@
 # Adding MyLA tools links to Canvas
-1. This is a separate process that add MyLA link to canvas via custom Javascript. The Java script can be embedded inside your institutions existing custom java script (if using) just copy/paste the code in between `$( document ).ready(function() {}`
-2. Get the Javascript from this [repo](https://github.com/tl-its-umich-edu/my-learning-analytics-embed), change the `mylaToolId` to your institution MyLA tool id for test and prod canvas instance as per LTI [configuration](https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Dev%7CDeploy:-Configuration-for-LTI-1.3) 
+1. This is a separate process that add MyLA link to canvas via custom Javascript. The Java script can be embedded inside your institutions existing custom java script (if using) just copy/paste the code in in the file `MyLA-Canvas_Theme.js` between `$( document ).ready(function() {}` from this [repo](https://github.com/tl-its-umich-edu/my-learning-analytics-embed)
+2. Change the `mylaToolId` variable in file `MyLA-Canvas_Theme.js` to your institution MyLA tool id for canvas instance test and prod as per LTI [configuration](https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Dev%7CDeploy:-Configuration-for-LTI-1.3) 
 ```
        if (hostname.includes("test")) {
 			mylaToolId = 'Test_myla_tool_id'
