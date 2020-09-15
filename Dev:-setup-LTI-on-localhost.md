@@ -1,3 +1,5 @@
+# ** This information is for LTI 1.1 and older versions of MyLA. [Please see this new guide for 1.3 updates](https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Dev%7CDeploy:-Configuration-for-LTI-1.3)**
+
 # Install ngrok
 
 ngrok is a utility to direct Internet queries to a dynamic address to be redirected to a specified port number on your computer.  This is required so Canvas can refer to your localhost with an HTTPS link.
