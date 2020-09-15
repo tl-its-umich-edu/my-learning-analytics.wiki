@@ -12,15 +12,27 @@ LTI 1.3 requires the LMS client to contact the tool server.  That means when MyL
 
 * Follow the installation instructions on [ngrok's download page](https://ngrok.com/download).
 
-  * Alternate installation methods (may not be officially supported by ngrok.com):
-
-    ```sh
-    # using Homebrew (macOS or Linux)
-    brew cask install ngrok
+  * Alternate installation methods (may not be officially supported by ngrok.com)
+    * Using Homebrew (macOS or Linux)
+      
+      ```sh
+      brew cask install ngrok
+      ```
+    * Using npm
     
-    # using npm
-    npm install ngrok
-    ```
+      ```sh
+      npm install ngrok
+      ```
+
+* Add `.ngrok.io` to the `ALLOWED_HOSTS` array of MyLA's `env.json` configuration file.  For example:
+
+  ```json
+  "ALLOWED_HOSTS": [
+          "127.0.0.1",
+          "localhost",
+          ".ngrok.io"
+      ],
+  ```
 
 * Start MyLA on the local computer using Docker: 
 
@@ -63,15 +75,6 @@ LTI 1.3 requires the LMS client to contact the tool server.  That means when MyL
 Define or update the MyLA settings required for LTI support.
 
   * First, configure MyLA according to the project's `README.md`
-  * Add `.ngrok.io` to the `ALLOWED_HOSTS` array:
-
-    ```json
-    "ALLOWED_HOSTS": [
-            "127.0.0.1",
-            "localhost",
-            ".ngrok.io"
-        ],
-    ```
 
 # Generate Keys
 
