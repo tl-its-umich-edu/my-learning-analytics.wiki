@@ -72,9 +72,7 @@ LTI 1.3 requires the LMS client to contact the tool server.  That means when MyL
 
 # Configure MyLA
 
-Define or update the MyLA settings required for LTI support.
-
-  * First, configure MyLA according to the project's `README.md`
+To complete the steps in the next section, MyLA must be configured according to the project's [`README.md`](https://github.com/tl-its-umich-edu/my-learning-analytics/blob/master/README.md) document.  It needs to be installed on a server
 
 # Generate Keys
 
@@ -215,7 +213,7 @@ Use **_ONE_** of the two following sections, "Manual Entry" or "Paste JSON"
 
   * Click the "Save" button
 
-  * Find the new key and click the pencil icon to edit it.
+  * Find the new key and click the ✎  (pencil) icon to edit it.
 
   * Select the "Paste JSON" method if it's not selected already
 
