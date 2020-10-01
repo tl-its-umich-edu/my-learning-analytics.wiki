@@ -4,7 +4,7 @@ The contents of this document have moved.  To help eliminate confusion over inst
 
 Deploy:-Configuration-for-LTI-1.3-Deployment
 
-* For production deployment, see: [Deploy: Configuration for LTI 1.3 Deployment](../Deploy:-Configuration-for-LTI-1.3-Deployment)
-* For development, see: [Dev: Configuration for LTI 1.3 Development](../Dev:-Configuration-for-LTI-1.3-Development)
+* For production deployment, see: [Deploy: Configuration for LTI 1.3 Deployment](./Deploy:-Configuration-for-LTI-1.3-Deployment)
+* For development, see: [Dev: Configuration for LTI 1.3 Development](./Dev:-Configuration-for-LTI-1.3-Development)
 
 
