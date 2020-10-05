@@ -155,7 +155,7 @@ That will create key files named `example_private.pem`, `example_public.pem`, an
 
 Move the three key files to the same directory as the `env.json` configuration file for MyLA.
 
-## Generating the JWT RS256 keys ( private and public keys) using `openssl`
+# Generating the JWT RS256 keys ( private and public keys) using `openssl`
 ```
 ssh-keygen -t rsa -b 4096 -m PEM -f private.key
 # Don't add passphrase
