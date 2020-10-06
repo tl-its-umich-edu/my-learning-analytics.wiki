@@ -1,14 +1,14 @@
 # 🚧 Under Construction
 
-This document is for a new feature of MyLA, LTI v1.3 support.  It has mostly been used in development environments on developers' local computers.  As such, although this document covers everything necessary for configuring it in production environments, most of the examples herein have development values.
+This document is for a new feature of MyLA, LTI v1.3 support.  Your patience while these updates are made is appreciated.  Your feedback is welcome.
 
-The intention is to continue updating this document so that its first section(s) are for configuring MyLA for production environments and later section(s) for development.
+# Configure MyLA
 
-Your patience while these updates are made is appreciated.  Your feedback is welcome.
+To complete the steps in the next section, MyLA must be configured according to the project's [`README.md`](https://github.com/tl-its-umich-edu/my-learning-analytics/blob/master/README.md) document.  It needs to be installed on a server that is accessible by Canvas.  Refer to the next section for installing a simple server for development purposes.
 
-# Dev: Install Server
+# Install Server
 
-LTI 1.3 requires the LMS client to contact the tool server.  That means when MyLA runs on a computer in a development environment, it needs to be available online in a way that the LMS can contact it via HTTPS.  There are a number of ways that can be accomplished, but the easiest is to install [ngrok](https://ngrok.com/) and run it.  It will dynamically create a hostname for the application and give a URL for it that can be accessed anywhere online.  Requests to that URL will be forwarded to the local computer through a network tunnel.
+LTI 1.3 requires the client, an LMS like Canvas, to contact the tool server, which hosts MyLA.  That means when MyLA runs on a computer in a development environment, it needs to be available online in a way that the LMS can contact it via HTTPS.  There are a number of ways that can be accomplished, but the easiest is to install [ngrok](https://ngrok.com/) and run it.  It will dynamically create a hostname for the application and give a URL for it that can be accessed anywhere online.  Requests to that URL will be forwarded to the local computer through a network tunnel.
 
 * Follow the installation instructions on [ngrok's download page](https://ngrok.com/download).
 
@@ -68,11 +68,7 @@ LTI 1.3 requires the LMS client to contact the tool server.  That means when MyL
       sed 's/^.*"public_url":"\([^"]*\)".*$/\1/'
     ```
 
-
-
-# Configure MyLA
-
-To complete the steps in the next section, MyLA must be configured according to the project's [`README.md`](https://github.com/tl-its-umich-edu/my-learning-analytics/blob/master/README.md) document.  It needs to be installed on a server
+Once a server is hosting
 
 # Generate Keys
 
