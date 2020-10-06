@@ -138,7 +138,7 @@ print(f'Writing public key to file "{public_key_output_filename}"...')
 with open(public_key_output_filename, 'w') as f:
     f.writelines((public_key.decode('utf-8'), '\n'))
 
-jwk_obj = JWK.from_pem(publicKey)
+jwk_obj = JWK.from_pem(public_key)
 public_jwk = {
     **json.loads(jwk_obj.export_public()),
     **{'alg': 'RS256', 'use': 'sig'}
