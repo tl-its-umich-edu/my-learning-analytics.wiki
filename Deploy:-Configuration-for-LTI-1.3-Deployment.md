@@ -108,8 +108,6 @@ That will create key files named `example_private.pem`, `example_public.pem`, an
 
 ## Standalone Program
 
-> 🚧 – **_DEPRECATED_**: This section is deprecated and will be removed as soon as the feature described in the "Django Management Tool" section above becomes available.
-
 The Python program below generates, the three key files required:
 
 ```python
