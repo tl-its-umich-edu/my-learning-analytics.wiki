@@ -29,7 +29,7 @@ docker exec -it student_dashboard python manage.py createkeys
 
 The program will create the new key files in the same directory that holds the `env.json` configuration file.
 
-It will create three files with the suffixes `_private.pem` and `_public.pem`.  By default, the two files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a name for the key files instead of a timestamp, use the `--basename` option:
+It will create three files with the suffixes `_private.pem` and `_public.pem`.  By default, the two files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  To specify a name for the key files instead of a timestamp, use the `--basename` option:
 
 ```sh
 docker exec -it student_dashboard python manage.py createkeys --basename example
@@ -45,7 +45,23 @@ Because the retrieval of the JWK is handled automatically, it is extremely rare 
 
 ### Using MyLA's JWKS Service
 
-The best and recommended way to get MyLA's JWK is to request it from the app's JWKS service.  That will be at the URL `https://myla-host.example.edu/lti/jwks/`.
+The best and recommended way to get MyLA's JWK is to request it from the app's JWKS service.  That will be at the URL `https://myla-host.example.edu/lti/jwks/`.  This can be requested from a web browser or a shell tool, like `curl`.  Note that the output from this service is JWKS, a ***set*** of JWK values.  The set is a JSON array named `keys` and the first value in the array is the JWK itself.  For example, in the following excerpt or results…
+
+```json
+{"keys": [{"e": "AQAB", "kid": "E7TrLKm…lNtEP44", "kty": "RSA", "n": "trfzXBA…1gzJdOk", "alg": "RS256", "use": "sig"}]}
+```
+
+…the JWK is the value…
+
+```json
+{"e": "AQAB", "kid": "E7TrLKm…lNtEP44", "kty": "RSA", "n": "trfzXBA…1gzJdOk", "alg": "RS256", "use": "sig"}
+```
+
+If the `curl` and `jq` shell tools are available, an example of a command to get the JWK from the set is:
+
+```sh
+curl https://myla-host.example.edu/lti/jwks/ | jq -c '.keys[0]'
+```
 
 ### Using MyLA's Django Management Tool
 
@@ -59,21 +75,27 @@ docker exec -it student_dashboard python manage.py getjwk
 
 The program will create a JWK file in the same directory that holds the `env.json` configuration file.  It will be based on the public key that was available the last time MyLA was started.
 
-It will create a file with the suffix `_public-jwk.json`.  By default, the  file will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by the suffix.  If you want to specify a name for the JWK file instead of a timestamp, use the `--basename` option:
+It will create a file with the suffix `_public-jwk.json`.  By default, the  file will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by the suffix.  To specify a name for the JWK file instead of a timestamp, use the `--basename` option:
 
 ```sh
-docker exec -it student_dashboard python manage.py get --basename example
+docker exec -it student_dashboard python manage.py getjwk --basename example
 ```
 
 That will create a JWK file named `example_public-jwk.json`.
 
-Alternatively, if the JWK doesn't need to be saved
+Alternatively, if the JWK doesn't need to be saved to a file, `getjwk` can dump it to the standard output of the terminal using the `--dump` option:
+
+```sh
+docker exec -it student_dashboard python manage.py getjwk --dump
+```
+
+Note that the `--basename` and `--dump` options are mutually exclusive.
 
 # Configure Security Settings
 
 * The CSP block of the settings can be copied and should work "as-is". 
-* Change `"REPORT_ONLY"` to false if there are no console errors in your browser when testing
-* You'll also need `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
+* Change `"REPORT_ONLY"` to false if there are no console errors in the browser when testing
+* Also set `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
 
 # Configure LTI Settings
 
@@ -215,7 +237,7 @@ Whichever method in the section above is used to enter the configuration paramet
 
 * Change "State" from OFF to ON for the newly created key
 
-* Install the MyLA tool in a course, subaccount, or root account as you prefer. since with the default: disabled option the tool won't enabled in course navigation
+* Install the MyLA tool in a course, subaccount, or root account as preferred, since with the default: disabled option the tool won't enabled in course navigation
 
 * Create new External App: "Settings -> Apps -> +App"
 
@@ -259,7 +281,7 @@ Whichever method in the section above is used to enter the configuration paramet
   
   
   
-* Enable the LTI in the Course navigation, depending on where you have installed the LTI tool (course, root account, or subaccount) 
+* Enable the LTI in the Course navigation, depending on where the LTI tool (course, root account, or subaccount)  has been installed
 
   * Go to the course where MyLA was installed
   * Settings -> Navigation
@@ -270,12 +292,12 @@ Whichever method in the section above is used to enter the configuration paramet
 
 # Testing
 
-After launch the tool from course navigation if the course doesn't exits in MyLA DB it will be created only by instructor and MyLA Django admin's only and UI may display message something like "Course data is not pulled in yet" Make yourself as admin locally by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched you should get see courses view page
-Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
+After launch the tool from course navigation if the course doesn't exits in MyLA DB it will be created only by instructor and MyLA Django admin's only and UI may display message something like "Course data is not pulled in yet".  Login as admin by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched the courses view page should be shown.
+Use the "Act as a User" feature in that Canvas course, click the link in the Navigation, and the application will be accessed.
 
 ## Enabling/Disabling the standard backend
 
-There is a setting `ENABLE_BACKEND_LOGIN` which is set to `False` now if LTI or SAML are enabled. If you set this to `True` the standard internal login/logout will work. This should probably only be enabled for testing.
+There is a setting `ENABLE_BACKEND_LOGIN` which is set to `False` now if LTI or SAML are enabled. Setting this to `True` the standard internal login/logout will work. This should only be enabled for testing.
 
 ## pylti1.3 module
 
