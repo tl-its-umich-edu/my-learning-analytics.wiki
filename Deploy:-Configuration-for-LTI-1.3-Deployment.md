@@ -29,13 +29,45 @@ docker exec -it student_dashboard python manage.py createkeys
 
 The program will create the new key files in the same directory that holds the `env.json` configuration file.
 
-It will create three files with the suffixes `_private.pem`, `_public.pem`, and `_public-jwk.json`.  By default, the three files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a name for the key files instead of a timestamp, use the `--basename` option:
+It will create three files with the suffixes `_private.pem` and `_public.pem`.  By default, the two files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a name for the key files instead of a timestamp, use the `--basename` option:
 
 ```sh
 docker exec -it student_dashboard python manage.py createkeys --basename example
 ```
 
-That will create key files named `example_private.pem`, `example_public.pem`, and `example_public-jwk.json`.
+That will create key files named `example_private.pem` and `example_public.pem`.
+
+## Get JWK of the Public Key (Optional)
+
+A JWK (JSON Web Key) is a JSON data structure that represents a cryptographic key.  In the LTI lifecycle, when the LMS needs to send requests to the tool, it must encrypt them with the tool's public key.  In most cases, the LMS may request the public key from the tool using an unencrypted (but still secure) request.  The tool will respond to the request by sending its public key encoded as part of a JWK Set (JWKS), which is an array of multiple JWK values.
+
+Because the retrieval of the JWK is handled automatically, it is extremely rare that it would ever need to be saved in a file or manually inserted into an LTI configuration.  However, some old LMSs may require it.  This section is to support those old LMSs, otherwise it is useful for reference and debugging purposes.
+
+### Using MyLA's JWKS Service
+
+The best and recommended way to get MyLA's JWK is to request it from the app's JWKS service.  That will be at the URL `https://myla-host.example.edu/lti/jwks/`.
+
+### Using MyLA's Django Management Tool
+
+> 🚧 This section is for a new feature that has not yet been released.
+
+MyLA includes a key generation program, `getjwk`, that is available via the Django management tool, `manage.py`.  While MyLA is running in a Docker container, enter the following command to store the JWK in a file:
+
+```sh
+docker exec -it student_dashboard python manage.py getjwk
+```
+
+The program will create a JWK file in the same directory that holds the `env.json` configuration file.  It will be based on the public key that was available the last time MyLA was started.
+
+It will create a file with the suffix `_public-jwk.json`.  By default, the  file will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by the suffix.  If you want to specify a name for the JWK file instead of a timestamp, use the `--basename` option:
+
+```sh
+docker exec -it student_dashboard python manage.py get --basename example
+```
+
+That will create a JWK file named `example_public-jwk.json`.
+
+Alternatively, if the JWK doesn't need to be saved
 
 # Configure Security Settings
 
