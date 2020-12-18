@@ -20,7 +20,7 @@ docker exec -it student_dashboard python manage.py createkeys
 
 The program will create the new key files in the same directory that holds the `env.json` configuration file.
 
-It will create three files with the suffixes `_private.pem` and `_public.pem`.  By default, the two files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a different name for the key files, use the `--basename` option:
+It will create two files with the suffixes `_private.pem` and `_public.pem`.  By default, the two files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a different name for the key files, use the `--basename` option:
 
 ```sh
 docker exec -it student_dashboard python manage.py createkeys --basename example
