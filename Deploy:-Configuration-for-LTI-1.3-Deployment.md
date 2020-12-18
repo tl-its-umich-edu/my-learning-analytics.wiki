@@ -1,6 +1,8 @@
-# 🚧 Under Construction
+# ℹ️ Coming Soon
 
-This document is for a new feature of MyLA, LTI v1.3 support.  Your patience while these updates are made is appreciated.  Your feedback is welcome.
+This document will soon be replaced when MyLA's new feature for LTI v1.3 configuration by URL is released.  To preview the new document, see:  [Deploy: Configuration for LTI 1.3 Deployment NEW](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW).
+
+Your patience while these updates are made is appreciated.  Your feedback is welcome.
 
 # Configure MyLA
 

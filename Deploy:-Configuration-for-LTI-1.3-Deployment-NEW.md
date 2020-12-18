@@ -1,8 +1,6 @@
 # 🚧 Under Construction
 
-This document is for a new feature of MyLA, LTI v1.3 support.  It has mostly been used in development environments on developers' local computers.  As such, although this document covers everything necessary for configuring it in production environments, most of the examples herein have development values.
-
-The intention is to continue updating this document so that its first section(s) are for configuring MyLA for production environments and later section(s) for development.
+This document is for an unreleased feature of MyLA, LTI v1.3 configuration by URL.  When that feature is released, this document will replace the document "[Deploy: Configuration for LTI 1.3 Deployment](./Deploy:-Configuration-for-LTI-1.3-Deployment)".
 
 Your patience while these updates are made is appreciated.  Your feedback is welcome.
 
@@ -28,15 +26,15 @@ It will create three files with the suffixes `_private.pem` and `_public.pem`.  
 docker exec -it student_dashboard python manage.py createkeys --basename example
 ```
 
-That will create key files named `example_private.pem` and `example_public.pem`.
+That will create key files named `example_private.pem` and `example_public.pem`.  These are the names that will be used in the examples that follow.
 
-# Configure security settings
+# Configure Security Settings
 
-* The CSP block of the settings can be copied and should work "as-is". 
-* Change `"REPORT_ONLY"` to false if there are no console errors in your browser when testing
+* The CSP block of the settings can be copied and should work as is. 
+* Change `"REPORT_ONLY"` to `false` if there are no console errors in your browser when testing
 * You'll also need `"CSRF_COOKIE_SECURE": true` when running on HTTPS.
 
-# Configure LTI settings
+# Configure LTI Settings
 
 > ⚠️ – The hostname `myla.example.edu` appears several times in the following configuration examples. It **_must_** be replaced with the hostname of the computer on which MyLA has been installed.
 
@@ -44,7 +42,7 @@ That will create key files named `example_private.pem` and `example_public.pem`.
 * There are a number of LTI settings including 
   * `"STUDENT_DASHBOARD_LTI" : true`  
     This setting enables LTI support.
-* Create Developer keys (go to Canvas' "Key Settings" page, following [these instructions](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140))
+* Create "Developer Keys" (go to Canvas' "Key Settings" page, following [these instructions](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140))
 * In the "Method" menu, select "Enter URL".
 * In the "JSON URL" field that appears, enter the configuration URL from your MyLA server, like `https://myla.example.edu/lti/config/`.
 * In the "Key Name" field, enter a meaningful name for the new LTI key, like "MyLA".
@@ -56,11 +54,11 @@ At this point, the key has been created with the name given in the "Key Name" fi
 
 
 * Find the new key by name and click the ✎ (pencil) icon to edit it.
-  * Select the "Manual Entry" method if it's not selected already.
-  * Change the values in fields "Title" and "Description".  By default, they contain "MyLA autoconfig-*[timestamp here]*" and "MyLA automatically generated configuration", respectively.
-  * Browse through the other settings and verify that they are set correctly.
-  * When all settings are as needed, click the "Save" button to save the changes.
-  * Change "State" from OFF to ON for the newly created key
+* Select the "Manual Entry" method if it's not selected already.
+* Change the values in fields "Title" and "Description".  By default, they contain "MyLA autoconfig-*[timestamp here]*" and "MyLA automatically generated configuration", respectively.
+* Browse through the other settings and verify that they are set correctly.
+* When all settings are as needed, click the "Save" button to save the changes.
+* Change "State" from OFF to ON for the newly created key
 
 * Install the LTI APP to your course, subaccount, or root account as desired. The key's `default: disabled` option prevents the tool from appearing in course navigation until it is explicitly requested.
 
