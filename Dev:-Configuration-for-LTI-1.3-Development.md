@@ -1,6 +1,6 @@
 # ℹ️ Coming Soon
 
-This document will soon be replaced when MyLA's new feature for LTI v1.3 configuration by URL is released.  To preview the new document, see:  [Dev: Configuration for LTI 1.3 Devemopment NEW](./Dev:-Configuration-for-LTI-1.3-Development-NEW).
+This document will soon be replaced when MyLA's new feature for LTI v1.3 configuration by URL is released.  To preview the new document, see:  [Dev: Configuration for LTI 1.3 Development NEW](./Dev:-Configuration-for-LTI-1.3-Development-NEW).
 
 Your patience while these updates are made is appreciated.  Your feedback is welcome.
 
