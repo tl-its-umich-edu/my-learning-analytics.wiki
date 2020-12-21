@@ -1,4 +1,4 @@
-# 🚧 Under Construction
+# 🔜 Coming Soon
 
 This document is for an unreleased feature of MyLA, LTI v1.3 configuration by URL.  When that feature is released, this document will replace the document "[Dev: Configuration for LTI 1.3 Development](./Dev:-Configuration-for-LTI-1.3-Development)".
 
@@ -70,24 +70,22 @@ LTI 1.3 requires the client, an LMS like Canvas, to contact the tool server, whi
       sed 's/^.*"public_url":"\([^"]*\)".*$/\1/'
     ```
 
-Once a server is hosting
-
 # Keys and Configuration
 
 For development purposes, procedures for the generation of keys, configuration of MyLA, and configuration of LTI keys in the LMS (Canvas) are the same as those for production deployment.  Therefore, please see the "[Generate Keys](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW#generate-keys)", "[Configure Security Settings](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW#configure-security-settings)", and "[Configure LTI Settings](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW#configure-lti-settings)" sections of the document "[Deploy: Configuration for LTI 1.3 Deployment NEW](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW)".
 
-> ⚠️ – The hostname`myla.example.edu` appears several times in the configuration examples of the deployment documentation. It **_must_** be replaced with the hostname of the computer on which MyLA is being tested.  If you are using ngrok for a server, as explained in the previous section, the hostname will be similar to `EXAMPLE_NGROK_ID.ngrok.io` , where `EXAMPLE_NGROK_ID` is typically a twelve-digit hexadecimal number, like `1337deadbeef`.
+> ⚠️ – The hostname`myla.example.edu` appears several times in the configuration examples of the deployment documentation. It **_must_** be replaced with the hostname of the computer on which MyLA is being tested.  If you are using ngrok as a development server, as explained in the previous section, the hostname will be similar to `EXAMPLE_NGROK_ID.ngrok.io` , where `EXAMPLE_NGROK_ID` is typically a twelve-digit hexadecimal number, like `1337deadbeef`.
 
 # Testing
 
-After launch the tool from course navigation if the course doesn't exits in MyLA DB it will be created only by instructor and MyLA Django admin's only and UI may display message something like "Course data is not pulled in yet" Make yourself as admin locally by going to `django_auth` table and change the `is_superuser` column value to 1. Run the cron the course data will be pulled in and when the LTI launched you should get see courses view page
-Then if you "Act as a User" in that course in Canvas, click the link in the Navigation you should be able to get right in.
+After launching  the tool from course navigation, if the course doesn't exist in MyLA's DB, the UI may display an image with the message "Course Data Being Processed; Try Back in 24 Hours". Make yourself an admin by going to `django_auth` table and change the `is_superuser` column value to 1. Run the batch job, then course data will be pulled in. After that, when the LTI launches you should see courses view page.
+Then if you use the "Act as User" feature in that course in Canvas, click the link in the Navigation, then you should acess MyLA as that user.
 
-When developing locally with ngrok and webpack watch mode the initial launch takes time since the `main-*.js` is not compressed in watch mode. This shouldn't be an issue when running in prod mode 
+When developing locally with ngrok and webpack watch mode, the initial launch may take a long time since the various `main-*.js` files are not compressed in watch mode. This shouldn't be problem when running in production mode.
 
 ## Enabling/Disabling the standard backend
 
-There is a setting `ENABLE_BACKEND_LOGIN` which is set to `False` now if LTI or SAML are enabled. If you set this to `True` the standard internal login/logout will work. This should probably only be enabled for testing.
+The `env.json` setting `ENABLE_BACKEND_LOGIN` is automatically set to `False` if LTI or SAML features are enabled. If this setting is set to `True`, the standard internal login and logout will work. This should only be enabled for testing.
 
 ## pylti1.3 module
 

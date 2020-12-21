@@ -1,4 +1,4 @@
-# 🚧 Under Construction
+# 🔜 Coming Soon
 
 This document is for an unreleased feature of MyLA, LTI v1.3 configuration by URL.  When that feature is released, this document will replace the document "[Deploy: Configuration for LTI 1.3 Deployment](./Deploy:-Configuration-for-LTI-1.3-Deployment)".
 
