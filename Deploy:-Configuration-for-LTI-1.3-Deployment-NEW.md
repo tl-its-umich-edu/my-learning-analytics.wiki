@@ -104,12 +104,13 @@ At this point, the key has been created with the name given in the "Key Name" fi
   
   
   
-* Enable the LTI in the Course navigation, depending on where you have installed the LTI tool (course, subaccount, or root account) .
+* Enable the LTI in the Course navigation, depending on where you have installed the LTI tool (course, subaccount, or root account). 
 
   * Go to the course where MyLA was installed
   * Settings > Navigation
   * Enable MyLA and save
-  * MyLA will appear in left navigation    
+  * MyLA will appear in left navigation
+  * Click on MyLA in the navigation to initiate the data load.
 
 **_After the configuration changes are complete, the MyLA application  must be restarted in order for them to take effect._**
 
