@@ -110,7 +110,7 @@ At this point, the key has been created with the name given in the "Key Name" fi
   * Settings > Navigation
   * Enable MyLA and save
   * MyLA will appear in left navigation
-  * Click on MyLA in the navigation to initiate the data load.
+  * Click on MyLA in the navigation to add the course to the MyLA database
 
 **_After the configuration changes are complete, the MyLA application  must be restarted in order for them to take effect._**
 
