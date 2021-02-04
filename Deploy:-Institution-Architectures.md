@@ -1,7 +1,8 @@
 [Michigan Architecture Diagram](https://drive.google.com/open?id=1Ssxz62azsasdyzUEtzZIVqu9VCAN-Cip)
 
 custom queries in cron job for video usage data:
- 
+
+<pre>
 `
     "/* Institute specific urls add or remove to your needs, will be used for Resources view": "*/",
     "/*cron queries to pull the data from various caliper data sources replace if not relevant with your institution": "*/",
@@ -75,3 +76,4 @@ custom queries in cron job for video usage data:
         }
     },
 `
+</pre>
