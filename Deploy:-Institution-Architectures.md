@@ -2,7 +2,14 @@
 
 ### Custom queries in cron job for video usage data within env.json:
 
-<pre>
+These are queries Michigan uses for Lecture Capture (A locally tool) and MiVideo (Kaltura) that should be put in the RESOURCE_ACCESS_CONFIG.
+
+You can create your own queries for your own Caliper events. You need to identify
+**resource_type, resource_id, user_id, user_login_name, course_id, name and access_time** similar to these queries.
+
+When you add something here, you also need to add it into the `RESOURCES_VALUES` object in the appropriate type.
+
+```
     "/* Institute specific urls add or remove to your needs, will be used for Resources view": "*/",
     "/*cron queries to pull the data from various caliper data sources replace if not relevant with your institution": "*/",
     "RESOURCE_ACCESS_CONFIG": {
@@ -74,4 +81,4 @@
             "urls": {"prefix": "https://aakaf.mivideo.it.umich.edu/caliper/info/media/", "postfix": ""}
         }
     },
-</pre>
+```
