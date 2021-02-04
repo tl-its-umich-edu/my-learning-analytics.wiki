@@ -1,9 +1,8 @@
 [Michigan Architecture Diagram](https://drive.google.com/open?id=1Ssxz62azsasdyzUEtzZIVqu9VCAN-Cip)
 
-custom queries in cron job for video usage data:
+### Custom queries in cron job for video usage data within env.json:
 
 <pre>
-`
     "/* Institute specific urls add or remove to your needs, will be used for Resources view": "*/",
     "/*cron queries to pull the data from various caliper data sources replace if not relevant with your institution": "*/",
     "RESOURCE_ACCESS_CONFIG": {
@@ -75,5 +74,4 @@ custom queries in cron job for video usage data:
             "urls": {"prefix": "https://aakaf.mivideo.it.umich.edu/caliper/info/media/", "postfix": ""}
         }
     },
-`
 </pre>
