@@ -65,35 +65,30 @@ At this point, the key has been created with the name given in the "Key Name" fi
 * Update settings in `LTI_CONFIG` section of `env.json`
 
   ```json
-  "https://canvas.instructure.com": [
-    {
-      "/* requests without ID from this platform use this config by default": "*/",
-    "default": true,
-      
-      "/* from Canvas: Developer Keys -> value from Details column": "*/",
-      "client_id": "10000000000004",
-      
-      "/* static auth_login_url URL from this platform": "*/",
-      "auth_login_url": "http://canvas.instructure.com/api/lti/authorize_redirect",
-  
-      "/* static auth_token_url URL from this platform": "*/",
-      "auth_token_url": "http://canvas.instructure.com/login/oauth2/token",
-      
-      "/* static URL to get public key from this platform": "*/",
-      "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
-      
-      "/* this tool's private key ": "*/",
-      "private_key_file": "/secrets/example_private.pem",
-      
-      "/* this tool's public key ": "*/",
-      "public_key_file": "/secrets/example_public.pem",
-      
-      "/* Go to Canvas where this tool installed, click on the setting button (a gear icon, similar to '⚙️'), click 'Deployment Id', copy it, and paste here": "*/",
-      "deployment_ids": [
-        "9:0123456789abcdef0123456789abcdef01234567"
-      ]
-    }
-  ]
+  "/*  LTI 1.3 configuration": "*/",
+  "/*  The first key of LTI_CONFIG is the Canvas URL (production, beta, or test)": "*/",
+  "LTI_CONFIG": {
+    "https://canvas.instructure.com": [
+      {
+        "/* requests without ID from this platform use this config by default": "*/",
+        "default": true,
+        "/* from Canvas: Developer Keys -> value from Details column": "*/",
+        "client_id": "10000000000004",
+        "/*Allowed hosts for the following 3 URLs: canvas.instructure.com, canvas.beta.instructure.com, canvas.test.instructure.com": "*/",
+        "auth_login_url": "http://canvas.instructure.com/api/lti/authorize_redirect",
+        "auth_token_url": "http://canvas.instructure.com/login/oauth2/token",
+        "key_set_url": "http://canvas.instructure.com/api/lti/security/jwks",
+        "/* this tool's private key ": "*/",
+        "private_key_file": "/secrets/example_private.pem",
+        "/* this tool's public key ": "*/",
+        "public_key_file": "/secrets/example_public.pem",
+        "/* Go to Canvas where this tool installed, click on the setting button (a gear icon, similar to '⚙️'), click 'Deployment Id', copy it, and paste here": "*/",
+        "deployment_ids": [
+          "9:0123456789abcdef0123456789abcdef01234567"
+        ]
+      }
+    ]
+  },
   ```
   
   
