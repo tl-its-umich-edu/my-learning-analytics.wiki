@@ -29,7 +29,7 @@ When you add something here, you also need to add it into the `RESOURCES_VALUES`
                 "datetime(EVENT_TIME) as access_time ",
                 "FROM event_store.expanded ",
                 "where ",
-                "ed_app.id IN UNNEST(['http://m.canvas.umich.edu/', 'http://umich.instructure.com/', 'http://canvas.instructure.com/']) ",
+                "JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['http://m.canvas.umich.edu/', 'http://umich.instructure.com/']) ",
                 "and type = 'NavigationEvent' ",
                 "and STARTS_WITH(object.id, 'urn:instructure:canvas:attachment') ",
                 "and action = 'NavigatedTo' ",
