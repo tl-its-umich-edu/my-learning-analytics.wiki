@@ -79,7 +79,7 @@ When developing locally with ngrok and webpack watch mode, the initial launch ma
 
 ## Enabling/Disabling the standard backend
 
-The `env.json` setting `ENABLE_BACKEND_LOGIN` is automatically set to `False` if LTI or SAML features are enabled. If this setting is set to `True`, the standard internal login and logout will work. This should only be enabled for testing.
+The `env.json` setting `ENABLE_BACKEND_LOGIN` is automatically set to `False` if LTI is enabled. If this setting is set to `True`, the standard internal login and logout will work. This should only be enabled for testing.
 
 ## pylti1.3 module
 
