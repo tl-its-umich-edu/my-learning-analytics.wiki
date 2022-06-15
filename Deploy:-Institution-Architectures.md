@@ -54,7 +54,7 @@ And this would be the query:
             "query": 
     		'''
                   select 'leccap' AS resource_type, 
-                  REGEXP_EXTRACT(object.id, r'.*:(.*)') AS resource_id, 
+                  REGEXP_EXTRACT(object.id, r'([^/]+$)') AS resource_id, 
                   @canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_user_id') AS INT64) AS user_id, 
                   cast(null as string) AS user_login_name,
                   @canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') AS INT64) AS course_id, 
