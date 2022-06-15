@@ -1,3 +1,25 @@
+@@ -1,29 +1,11 @@
+[Michigan Architecture Diagram](https://drive.google.com/open?id=1Ssxz62azsasdyzUEtzZIVqu9VCAN-Cip)
+
+### Custom queries in cron job for video usage data within env.json:
+
+These are queries Michigan uses for Lecture Capture (A locally tool) and MiVideo (Kaltura) that should be put in the RESOURCE_ACCESS_CONFIG.
+
+You can create your own queries for your own Caliper events. You need to identify
+**resource_type, resource_id, user_id, user_login_name, course_id, name and access_time** similar to these queries. Anything that generates a caliper event that the resource was accessed could potentially be used as a view here. Those are typically events like `NavigatedTo` and `Started`.
+
+When you add something here, you also need to add it into the `RESOURCES_VALUES` object in the appropriate type. The RESOURCE_VALUES for this would look like:
+```
+    "RESOURCE_VALUES": {
+        "files":  {"types": ["canvas"], "icon": "fas fa-file fa-lg"},
+        "videos": {"types": ["leccap", "mivideo"], "icon": "fas fa-video fa-lg"}
+    },
+```
+
+And this would be the query:
+```
+    # Institute specific urls add or remove to your needs, will be used for Resources view
+
 # Institute specific urls add or remove to your needs, will be used for Resources view
     # cron queries to pull the data from various caliper data sources replace if not relevant with your institution
     # More sample queries are provided in the MyLA GitHub wiki page: https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Deploy:-Institution-Architectures 
