@@ -16,78 +16,83 @@ When you add something here, you also need to add it into the `RESOURCES_VALUES`
 ```
 And this would be the query:
 ```
-    "/* Institute specific urls add or remove to your needs, will be used for Resources view": "*/",
-    "/*cron queries to pull the data from various caliper data sources replace if not relevant with your institution": "*/",
-        "RESOURCE_ACCESS_CONFIG": {
+    # Institute specific urls add or remove to your needs, will be used for Resources view
+    # cron queries to pull the data from various caliper data sources replace if not relevant with your institution
+    # More sample queries are provided in the MyLA GitHub wiki page: [https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Deploy:-Institution-Architectures ](https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Deploy:-Institution-Architectures)
+    "RESOURCE_ACCESS_CONFIG": {
         "canvas": {
-            "query": [
-                "SELECT 'canvas' AS resource_type, ",
-                "REGEXP_EXTRACT(object.id, r'.*:(.*)') AS resource_id, ",
-                "CAST(REGEXP_EXTRACT(membership.id, r'.*:(.*)') AS INT64) AS user_id, ",
-                "cast(null as string) AS user_login_name, ",
-                "CAST(REGEXP_EXTRACT(`group`.id, r'.*:(.*)') AS INT64) AS course_id, ",
-                "COALESCE( ",
-                "JSON_EXTRACT_SCALAR(object.extensions, '$[\\'com.instructure.canvas\\'][asset_name]'), ",
-                "JSON_EXTRACT_SCALAR(object.extensions, '$[\\'com.instructure.canvas\\'][filename]'), ",
-                "object.name, ",
-                "'attachment' ",
-                ") as name, ",
-                "datetime(EVENT_TIME) as access_time ",
-                "FROM event_store.expanded ",
-                "where ",
-                "JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['http://m.canvas.umich.edu/', 'http://umich.instructure.com/']) ",
-                "and type = 'NavigationEvent' ",
-                "and STARTS_WITH(object.id, 'urn:instructure:canvas:attachment') ",
-                "and action = 'NavigatedTo' ",
-                "and membership.id is not null ",
-                "and REGEXP_EXTRACT(`group`.id, r'.*:(.*)') IN UNNEST(@course_ids)"
-            ],
             "app_display_name": "Canvas Files",
             "canvas_course_id_format": "LONG",
-            "urls": {
-                "prefix": "https://umich.instructure.com/files/",
-                "postfix": "/download?download_frd=1"
-            }
+            "urls": {"prefix": "[https://umich.instructure.com/files/" ](https://umich.instructure.com/files/%22), "postfix": "/download?download_frd=1"},
+            # BigQuery event queries
+            "query": 
+                '''
+                SELECT 'canvas' AS resource_type, 
+                REGEXP_EXTRACT(object.id, r'.*:(.*)') AS resource_id, 
+                CAST(REGEXP_EXTRACT(membership.id, r'.*:(.*)') AS INT64) AS user_id, 
+                cast(null as string) AS user_login_name, 
+                CAST(REGEXP_EXTRACT(`group`.id, r'.*:(.*)') AS INT64) AS course_id, 
+                COALESCE( 
+                JSON_EXTRACT_SCALAR(object.extensions, '$[\'com.instructure.canvas\'][asset_name]'), 
+                JSON_EXTRACT_SCALAR(object.extensions, '$[\'com.instructure.canvas\'][filename]'), 
+                object.name, 
+                'attachment' 
+                ) as name, 
+                datetime(EVENT_TIME) as access_time 
+                FROM event_store.expanded 
+                where 
+                JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['[http://m.canvas.umich.edu/' ](http://m.canvas.umich.edu/'), '[http://umich.instructure.com/' ](http://umich.instructure.com/')]) 
+                and type = 'NavigationEvent' 
+                and STARTS_WITH(object.id, 'urn:instructure:canvas:attachment') 
+                and action = 'NavigatedTo' 
+                and membership.id is not null 
+                and REGEXP_EXTRACT(`group`.id, r'.*:(.*)') IN UNNEST(@course_ids)
+                '''
         },
         "leccap": {
-           "query": [
-                  "select 'leccap' AS resource_type, ",
-                  "REGEXP_EXTRACT(object.id, r'.*:(.*)') AS resource_id, ",
-                  "@canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_user_id') AS INT64) AS user_id, ",
-                  "cast(null as string) AS user_login_name,",
-                  "@canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') AS INT64) AS course_id, ",
-                  "object.name as name, ",
-                  "datetime(EVENT_TIME) as access_time ",
-                  "FROM event_store.expanded ",
-                  "where ed_app.id = 'https://leccap.engin.umich.edu/#applicationName=Lecture+Capture'  ",
-                  "and type = 'MediaEvent' and action = 'Started' ",
-                  "and JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') is not null ",
-                  "and JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') IN UNNEST(@course_ids_short) "
-                ],
-                "app_display_name": "Lecture Capture",
-                "/* mention if the caliper event data is providing long or short canvas id and change the query to store long id as in this case": "*/",
-                "canvas_course_id_format": "SHORT",
-                "urls": {"prefix": "https://leccap.engin.umich.edu/leccap/viewer/r/" , "postfix": ""}
+            "query": 
+    		'''
+                  select 'leccap' AS resource_type, 
+                  REGEXP_EXTRACT(object.id, r'([^/]+$)') AS resource_id, 
+                  @canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_user_id') AS INT64) AS user_id, 
+                  cast(null as string) AS user_login_name,
+                  @canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') AS INT64) AS course_id, 
+                  object.name as name, 
+                  datetime(EVENT_TIME) as access_time 
+                  FROM event_store.expanded 
+                  where ed_app.id = '[https://leccap.engin.umich.edu/#applicationName=Lecture+Capture' ](https://leccap.engin.umich.edu/#applicationName=Lecture+Capture')  
+                  and type = 'MediaEvent' and action = 'Started' 
+                  and JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') is not null 
+                  and JSON_EXTRACT_SCALAR(federated_session_json, '$.messageParameters.custom_canvas_course_id') IN UNNEST(@course_ids_short)
+    		''',
+            "app_display_name": "Lecture Capture",
+            "/* mention if the caliper event data is providing long or short canvas id and change the query to store long id as in this case": "*/",
+            "canvas_course_id_format": "SHORT",
+            "urls": {
+                "prefix": "[https://leccap.engin.umich.edu/leccap/viewer/r/" ](https://leccap.engin.umich.edu/leccap/viewer/r/%22),
+                "postfix": ""
+            }
         },
        "mivideo": {
-           "query": [
-                  "SELECT 'mivideo' AS resource_type, ",
-                  "replace(object.id, 'https://aakaf.mivideo.it.umich.edu/caliper/info/media/' , '') AS resource_id, ",
-                  "cast(-1 as INT64) AS user_id, ",
-                  "replace(actor.id, 'https://aakaf.mivideo.it.umich.edu/caliper/info/user/' , '') AS user_login_name, ",
-                  "@canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(object.extensions, '$.kaf:course_id') AS INT64) AS course_id, ",
-                  "object.name AS name, ",
-                  "datetime(EVENT_TIME) AS access_time ",
-                  "FROM event_store.expanded WHERE ",
-                  "ed_app.id = 'https://aakaf.mivideo.it.umich.edu/caliper/info/app/KafEdApp' " ,
-                  "AND TYPE = 'MediaEvent'",
-                  "AND action = 'Started'",
-                  "AND JSON_EXTRACT_SCALAR(object.extensions, '$.kaf:course_id') IN UNNEST(@course_ids_short)"
-                ],
-                "app_display_name": "MiVideo",
-                "/* mention if the caliper event data is providing long or short canvas id and change the query to store long id as in this case": "*/",
-                "canvas_course_id_format": "SHORT",
-                "urls": {"prefix": "https://aakaf.mivideo.it.umich.edu/caliper/info/media/" , "postfix": ""}
-      }
+           "query": 
+    		'''
+                  SELECT 'mivideo' AS resource_type, 
+                  replace(object.id, '[https://aakaf.mivideo.it.umich.edu/caliper/info/media/' ](https://aakaf.mivideo.it.umich.edu/caliper/info/media/') , '') AS resource_id, 
+                  cast(-1 as INT64) AS user_id, 
+                  replace(actor.id, '[https://aakaf.mivideo.it.umich.edu/caliper/info/user/' ](https://aakaf.mivideo.it.umich.edu/caliper/info/user/') , '') AS user_login_name, 
+                  @canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(object.extensions, '$.kaf:course_id') AS INT64) AS course_id, 
+                  object.name AS name, 
+                  datetime(EVENT_TIME) AS access_time 
+                  FROM event_store.expanded WHERE 
+                  ed_app.id = '[https://aakaf.mivideo.it.umich.edu/caliper/info/app/KafEdApp' ](https://aakaf.mivideo.it.umich.edu/caliper/info/app/KafEdApp') 
+                  AND TYPE = 'MediaEvent'
+                  AND action = 'Started'
+                  AND JSON_EXTRACT_SCALAR(object.extensions, '$.kaf:course_id') IN UNNEST(@course_ids_short)
+    		 ''',
+             "app_display_name": "MiVideo",
+             "/* mention if the caliper event data is providing long or short canvas id and change the query to store long id as in this case": "*/",
+             "canvas_course_id_format": "SHORT",
+             "urls": {"prefix": "[https://aakaf.mivideo.it.umich.edu/caliper/info/media/" ](https://aakaf.mivideo.it.umich.edu/caliper/info/media/%22), "postfix": ""}
+        }
     },
 ```
