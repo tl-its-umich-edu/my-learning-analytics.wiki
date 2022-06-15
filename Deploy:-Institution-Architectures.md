@@ -1,4 +1,3 @@
-@@ -1,29 +1,11 @@
 [Michigan Architecture Diagram](https://drive.google.com/open?id=1Ssxz62azsasdyzUEtzZIVqu9VCAN-Cip)
 
 ### Custom queries in cron job for video usage data within env.json:
