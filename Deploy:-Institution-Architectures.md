@@ -18,8 +18,6 @@ When you add something here, you also need to add it into the `RESOURCES_VALUES`
 And this would be the query:
 ```
     # Institute specific urls add or remove to your needs, will be used for Resources view
-
-# Institute specific urls add or remove to your needs, will be used for Resources view
     # cron queries to pull the data from various caliper data sources replace if not relevant with your institution
     # More sample queries are provided in the MyLA GitHub wiki page: https://github.com/tl-its-umich-edu/my-learning-analytics/wiki/Deploy:-Institution-Architectures 
     "RESOURCE_ACCESS_CONFIG": {
