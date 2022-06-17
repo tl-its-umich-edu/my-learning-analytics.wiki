@@ -36,7 +36,7 @@ That will create key files named `example_private.pem` and `example_public.pem`.
 * There are a number of LTI settings including 
   * `"STUDENT_DASHBOARD_LTI" : true`  
     This setting enables LTI support.
-* Create "Developer Keys" (go to Canvas' "Key Settings" page, following [these instructions](https://community.canvaslms.com/t5/Admin-Guide/How-do-I-configure-an-LTI-key-for-an-account/ta-p/140))
+* Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * In the "Method" menu, select "Enter URL".
 * In the "JSON URL" field that appears, enter the configuration URL from your MyLA server, like `https://myla.example.edu/lti/config/`.
 * In the "Key Name" field, enter a meaningful name for the new LTI key, like "MyLA".
