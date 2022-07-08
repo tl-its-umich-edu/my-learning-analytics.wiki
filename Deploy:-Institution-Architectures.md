@@ -50,6 +50,33 @@ And this would be the query:
                 and REGEXP_EXTRACT(`group`.id, r'.*:(.*)') IN UNNEST(@course_ids)
                 '''
         },
+        "canvas_pages": {
+            "query": 
+                '''
+                SELECT 'canvas_pages' AS resource_type,
+                REPLACE(JSON_EXTRACT_SCALAR(extensions_json, '$[\'com.instructure.canvas\'][request_url]'), 'https://umich.instructure.com/courses', '') as resource_id, 
+                CAST(REGEXP_EXTRACT(membership.id, r'.*:(.*)') AS INT64) AS user_id, 
+                cast(null as string) AS user_login_name, 
+                CAST(REGEXP_EXTRACT(`group`.id, r'.*:(.*)') AS INT64) AS course_id,
+                JSON_EXTRACT_SCALAR(object.extensions, '$[\'com.instructure.canvas\'][asset_name]') as name, 
+                datetime(EVENT_TIME) as access_time 
+                FROM event_store.expanded 
+                where 
+                JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['http://m.canvas.umich.edu/'  , 'http://umich.instructure.com/'  ]) 
+                and type = 'NavigationEvent' 
+                and object.type = 'Page' 
+                and action = 'NavigatedTo'
+                and membership.id is not null 
+                and not CONTAINS_SUBSTR(JSON_EXTRACT_SCALAR(extensions_json, '$[\'com.instructure.canvas\'][request_url]'), '/api/v1/')
+                and REGEXP_EXTRACT(`group`.id, r'.*:(.*)') IN UNNEST(@course_ids)
+                ''',
+            "app_display_name": "Canvas Files",
+            "canvas_course_id_format": "LONG",
+            "urls": {
+                "prefix": "https://umich.instructure.com/courses",
+                "postfix": ""
+            }
+        },
         "leccap": {
             "query": 
     		'''
