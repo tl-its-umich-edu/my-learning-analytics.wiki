@@ -21,7 +21,7 @@ If you didn't look at the logs you may have to delete the `.data/mysql` director
 
 You can use the same parameters for other commands like mysqldump to create a dump file. 
 
-## Access via port
+## Access via port outside the container
 
 Alternatively may be able to modify the docker-compose.yml and change this value to allow access if you change
 
@@ -40,6 +40,9 @@ FLUSH PRIVILEGES;
 
 You want to have a user in the mysql.user table `SELECT host, user FROM mysql.user;` of `host: % user: root`.
 
-
-
 There are more environment variables you could use to allow a blank password as well. Please see the More Topics on [Depolying MySQL Server with Docker](https://dev.mysql.com/doc/refman/8.0/en/docker-mysql-more-topics.html) page for more info.
+
+References:
+
+https://github.com/docker-library/mysql/issues/275#issuecomment-292208567 \
+https://stackoverflow.com/questions/40825617/cannot-connect-to-mysql-docker-container-from-container-with-django-app 
