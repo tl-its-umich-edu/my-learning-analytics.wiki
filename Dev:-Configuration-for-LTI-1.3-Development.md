@@ -66,7 +66,7 @@ LTI 1.3 requires the client, an LMS like Canvas, to contact the tool server, whi
 
 # Keys and Configuration
 
-For development purposes, procedures for the generation of keys, configuration of MyLA, and configuration of LTI keys in the LMS (Canvas) are the same as those for production deployment.  Therefore, please see the "[Generate Keys](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW#generate-keys)", "[Configure Security Settings](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW#configure-security-settings)", and "[Configure LTI Settings](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW#configure-lti-settings)" sections of the document "[Deploy: Configuration for LTI 1.3 Deployment NEW](./Deploy:-Configuration-for-LTI-1.3-Deployment-NEW)".
+For development purposes, procedures for the generation of keys, configuration of MyLA, and configuration of LTI keys in the LMS (Canvas) are the same as those for production deployment.  Therefore, please see the **Generate Keys**, **Configure Security Settings**, and **Configure LTI Settings** sections of the document "[Deploy: Configuration for LTI 1.3 Deployment](../Deploy:-Configuration-for-LTI-1.3-Deployment)".
 
 > ⚠️ – The hostname`myla.example.edu` appears several times in the configuration examples of the deployment documentation. It **_must_** be replaced with the hostname of the computer on which MyLA is being tested.  If you are using ngrok as a development server, as explained in the previous section, the hostname will be similar to `EXAMPLE_NGROK_ID.ngrok.io` , where `EXAMPLE_NGROK_ID` is typically a twelve-digit hexadecimal number, like `1337deadbeef`.
 
