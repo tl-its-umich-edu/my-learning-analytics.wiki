@@ -15,7 +15,7 @@ When you add something here, you also need to add it into the `RESOURCES_VALUES`
     },
 ```
 
-And this would be the query:
+And this would be the query: (Note values in his like umich.instructure.com need to get changed to match your institution domains.
 ```
     # Institute specific urls add or remove to your needs, will be used for Resources view
     # cron queries to pull the data from various caliper data sources replace if not relevant with your institution
