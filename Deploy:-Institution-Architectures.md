@@ -11,6 +11,7 @@ When you add something here, you also need to add it into the `RESOURCES_VALUES`
 ```
     "RESOURCE_VALUES": {
         "files":  {"types": ["canvas"], "icon": "fas fa-file fa-lg"},
+        "pages": {"types": ["canvas_pages"],"icon": "fas fa-file-code fa-lg"},
         "videos": {"types": ["leccap", "mivideo"], "icon": "fas fa-video fa-lg"}
     },
 ```
