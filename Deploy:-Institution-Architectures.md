@@ -55,19 +55,23 @@ And this would be the query: (Note values in his like umich.instructure.com need
             "query": 
                 '''
                 SELECT 'canvas_pages' AS resource_type,
-                REPLACE(JSON_EXTRACT_SCALAR(extensions_json, '$[\'com.instructure.canvas\'][request_url]'), 'https://umich.instructure.com/courses', '') as resource_id, 
-                CAST(REGEXP_EXTRACT(membership.id, r'.*:(.*)') AS INT64) AS user_id, 
-                cast(null as string) AS user_login_name, 
+                CONCAT(IFNULL(SAFE_CAST(REGEXP_EXTRACT(`group`.id, r'.*:(.*)') AS INT64), @canvas_data_id_increment) - @canvas_data_id_increment,
+                        '/pages/',
+                        IFNULL(SAFE_CAST(JSON_EXTRACT_SCALAR(object.extensions, '$[\'com.instructure.canvas\'][entity_id]') as INT64), @canvas_data_id_increment) - @canvas_data_id_increment) as resource_id,
+                CAST(REGEXP_EXTRACT(membership.id, r'.*:(.*)') AS INT64) AS user_id,
+                cast(null as string) AS user_login_name,
                 CAST(REGEXP_EXTRACT(`group`.id, r'.*:(.*)') AS INT64) AS course_id,
-                JSON_EXTRACT_SCALAR(object.extensions, '$[\'com.instructure.canvas\'][asset_name]') as name, 
-                datetime(EVENT_TIME) as access_time 
-                FROM event_store.expanded 
-                where 
-                JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['http://m.canvas.umich.edu/'  , 'http://umich.instructure.com/'  ]) 
-                and type = 'NavigationEvent' 
-                and object.type = 'Page' 
+                JSON_EXTRACT_SCALAR(object.extensions, '$[\'com.instructure.canvas\'][asset_name]') as name,
+                datetime(EVENT_TIME) as access_time
+                FROM event_store.expanded
+                where
+                JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['[http://m.umich.instructure.com/' ](http://m.umich.instructure.com/') , '[http://umich.instructure.com/' ](http://umich.instructure.com/') ])
+                and type = 'NavigationEvent'
+                and object.type = 'Page'
                 and action = 'NavigatedTo'
-                and membership.id is not null 
+                and membership.id is not null
+                -- filtering out Caliper events with '/api/v1/' substring in request_url field,
+                -- which duplicated the counterpart Caliper events with request_url of pattern 'https://<site_url>/courses/<course_id>/pages/<page_url>'
                 and not CONTAINS_SUBSTR(JSON_EXTRACT_SCALAR(extensions_json, '$[\'com.instructure.canvas\'][request_url]'), '/api/v1/')
                 and REGEXP_EXTRACT(`group`.id, r'.*:(.*)') IN UNNEST(@course_ids)
                 ''',
