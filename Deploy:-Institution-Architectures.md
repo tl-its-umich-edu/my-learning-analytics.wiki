@@ -112,7 +112,9 @@ And this would be the query: (Note values in his like umich.instructure.com need
                   SELECT 'mivideo' AS resource_type, 
                   replace(object.id, 'https://aakaf.mivideo.it.umich.edu/caliper/info/media/'  , '') AS resource_id, 
                   cast(-1 as INT64) AS user_id, 
-                  replace(actor.id, 'https://aakaf.mivideo.it.umich.edu/caliper/info/user/'  , '') AS user_login_name, 
+                  replace(
+                    replace(actor.id, 'https://aakaf.mivideo.it.umich.edu/caliper/info/user/' , ''), '+', '@'
+                  ) AS user_login_name,                   
                   @canvas_data_id_increment + CAST(JSON_EXTRACT_SCALAR(object.extensions, '$.kaf:course_id') AS INT64) AS course_id, 
                   object.name AS name, 
                   datetime(EVENT_TIME) AS access_time 
