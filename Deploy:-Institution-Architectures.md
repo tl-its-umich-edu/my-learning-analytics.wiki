@@ -65,7 +65,7 @@ And this would be the query: (Note values in his like umich.instructure.com need
                 datetime(EVENT_TIME) as access_time
                 FROM event_store.expanded
                 where
-                JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['[http://m.umich.instructure.com/' ](http://m.umich.instructure.com/') , '[http://umich.instructure.com/' ](http://umich.instructure.com/') ])
+                JSON_EXTRACT_SCALAR(ed_app.json, '$.id') IN UNNEST(['http://m.umich.instructure.com/', 'http://umich.instructure.com/' ])
                 and type = 'NavigationEvent'
                 and object.type = 'Page'
                 and action = 'NavigatedTo'
