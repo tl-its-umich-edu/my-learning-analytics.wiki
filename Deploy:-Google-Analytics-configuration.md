@@ -9,4 +9,4 @@ for your application's domain.
 
 3. Update the Content Security Policy settings you are using in `env.hjson` under `"CSP"` to match what is in [the sample configuration file](https://github.com/tl-its-umich-edu/my-learning-analytics/blob/5c57e168fb9b5123286cfb96ca425cf939767c9b/config/env_sample.hjson#L26-L51).
     > **Note** If you are migrating from Universal Analytics,
-    > specifically values for the `"SCRIPT_SRC"`, `"IMG_SRC"`, `"CONNECT_SRC"`, and `"INCLUDE_NONCE_IN" keys need to be updated.
+    > specifically values for the `"SCRIPT_SRC"`, `"IMG_SRC"`, `"CONNECT_SRC"`, and `"INCLUDE_NONCE_IN"` keys need to be updated.
