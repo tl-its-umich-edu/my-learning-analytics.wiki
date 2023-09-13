@@ -62,7 +62,7 @@ At this point, the key has been created with the name given in the "Key Name" fi
 
 * Insert "ClientID" from the created Key (value from Details column)
 
-* Update settings in `LTI_CONFIG` section of `env.json`
+* Update `client_id` setting in `LTI_CONFIG` section of `env.json`
 
   ```json
   "/*  LTI 1.3 configuration": "*/",
