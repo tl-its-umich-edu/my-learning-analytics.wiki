@@ -36,7 +36,7 @@ That will create key files named `example_private.pem` and `example_public.pem`.
 * There are a number of LTI settings including 
   * `"STUDENT_DASHBOARD_LTI" : true`  
     This setting enables LTI support.
-* Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
+* Go to your Canvas Admin for your instance → Developer Keys and select +LTI key
 * In the "Method" menu, select "Enter URL".
 * In the "JSON URL" field that appears, enter the configuration URL from your MyLA server, like `https://myla.example.edu/lti/config/`.
 * In the "Key Name" field, enter a meaningful name for the new LTI key, like "MyLA".
@@ -72,7 +72,7 @@ At this point, the key has been created with the name given in the "Key Name" fi
       {
         "/* requests without ID from this platform use this config by default": "*/",
         "default": true,
-        "/* from Canvas: Developer Keys -> value from Details column": "*/",
+        "/* from Canvas: Developer Keys → value from Details column": "*/",
         "client_id": "10000000000004",
         "/*Allowed hosts for the following 3 URLs: canvas.instructure.com, canvas.beta.instructure.com, canvas.test.instructure.com": "*/",
         "auth_login_url": "http://canvas.instructure.com/api/lti/authorize_redirect",
@@ -96,7 +96,7 @@ At this point, the key has been created with the name given in the "Key Name" fi
 * Enable the LTI in the Course navigation, depending on where you have installed the LTI tool (course, subaccount, or root account). 
 
   * Go to the course where MyLA was installed
-  * Settings > Navigation
+  * Settings → Navigation
   * Enable MyLA and save
   * MyLA will appear in left navigation
   * Click on MyLA in the navigation to add the course to the MyLA database
