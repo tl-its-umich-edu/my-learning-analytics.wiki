@@ -12,7 +12,7 @@ MyLA includes a key generation program, `createkeys`, that can be run via the Dj
 docker exec -it student_dashboard python manage.py createkeys
 ```
 
-The program will create the new key files in the same directory that holds the `env.json` configuration file.
+The program will create the new key files in the same directory that holds the `env.hjson` configuration file.
 
 It will create two files with the suffixes `_private.pem` and `_public.pem`.  By default, the two files will be named with a timestamp of the format `YYYYmmddHHMMSS`, followed by one of the suffixes.  If you want to specify a different name for the key files, use the `--basename` option:
 
@@ -62,7 +62,7 @@ At this point, the key has been created with the name given in the "Key Name" fi
 
 * Insert "ClientID" from the created Key (value from Details column)
 
-* Update `client_id` setting in `LTI_CONFIG` section of `env.json`
+* Update `client_id` setting in `LTI_CONFIG` section of `env.hjson`
 
   ```json
   "/*  LTI 1.3 configuration": "*/",
