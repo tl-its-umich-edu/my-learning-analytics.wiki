@@ -56,7 +56,7 @@ At this point, the key has been created with the name given in the "Key Name" fi
 
 * Install the LTI APP to your course, subaccount, or root account as desired. The key's `default: disabled` option prevents the tool from appearing in course navigation until it is explicitly requested.
 
-* Create new External App: "Settings > Apps > +App"
+* Create new External App: "Settings → Apps → View App Configurations → +App"
 
 * Choose "Configuration Type: by ClientID"
 
